@@ -6,6 +6,7 @@ export function Hero() {
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="container">
         <div className="hero-grid">
+          <img className="hero-portrait" src={profile.portraitPath} alt={profile.name} width="1122" height="1402" fetchPriority="high" />
           <div className="hero-copy">
             <p className="hero-role">{profile.role}</p>
             <h1 id="hero-title">{profile.name}</h1>
@@ -25,7 +26,6 @@ export function Hero() {
               <a href="#certifications"><BadgeCheck size={17} aria-hidden="true" /> Claude Certified Architect, Professional</a>
             </div>
           </div>
-          <img className="hero-portrait" src={profile.portraitPath} alt={profile.name} width="1122" height="1402" fetchPriority="high" />
         </div>
         <dl className="impact-strip">
           {highlights.map(({ value, label }) => (
