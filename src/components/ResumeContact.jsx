@@ -7,7 +7,6 @@ export function ResumeContact() {
       <div className="container contact-panel">
         <div>
           <h2 id="contact-title">Contact</h2>
-          <p>I am open to AI Solution Architect and Applied AI Architect roles in Coimbatore and remotely in India.</p>
           <div className="contact-actions">
             <a className="button button-primary" href={`mailto:${profile.email}`}><Mail size={18} aria-hidden="true" /> Email me</a>
             <a className="button button-outline" href={profile.linkedin}><Linkedin size={17} aria-hidden="true" /> LinkedIn</a>

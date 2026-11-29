@@ -22,7 +22,7 @@ export function Hero() {
               </a>
             </div>
             <div className="hero-meta">
-              <p><MapPin size={17} aria-hidden="true" /> {profile.location}. Open to remote roles in India.</p>
+              <p><MapPin size={17} aria-hidden="true" /> {profile.location}</p>
               <a href="#certifications"><BadgeCheck size={17} aria-hidden="true" /> Claude Certified Architect, Professional</a>
             </div>
           </div>

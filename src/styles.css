@@ -216,7 +216,6 @@ section[id], article[id], #resume { scroll-margin-top: 85px; }
 
 .contact-section { color: var(--navy-ink); background: var(--navy); padding-block: clamp(2.2rem, 5vw, 3.65rem); }
 .contact-panel { display: flex; justify-content: space-between; gap: 1.2rem 2rem; align-items: center; flex-wrap: wrap; }
-.contact-panel p { color: var(--navy-muted); margin-top: .55rem; }
 .contact-panel .button-primary { background: var(--sky); color: #102648; }
 .contact-panel .button-primary:hover { background: #e0eeff; }
 .contact-panel .button-outline { border-color: var(--navy-line); color: var(--navy-ink); }
