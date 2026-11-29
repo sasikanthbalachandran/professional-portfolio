@@ -3,40 +3,39 @@ import { highlights, profile } from '../data/profile';
 
 export function Hero() {
   return (
-    <section className="container hero" id="top" aria-labelledby="hero-title">
-      <div className="hero-grid">
-        <div className="hero-copy">
-          <p className="kicker"><span className="kicker-line" />{profile.role}</p>
-          <h1 id="hero-title">Sasikanth<br />Balachandran<span>.</span></h1>
-          <p className="hero-description">
-            I design AI solutions that fit into enterprise systems. I bring 13+ years in
-            integration and delivery across banking and retail, with recent work in
-            conversational AI, forecasting and permission-aware retrieval.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#projects">Explore my work</a>
-            <a className="button button-outline" href={profile.resumePath} download>
-              <FileDown size={17} aria-hidden="true" /> Download résumé
-            </a>
+    <section className="hero" id="top" aria-labelledby="hero-title">
+      <div className="container">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <p className="hero-role">{profile.role}</p>
+            <h1 id="hero-title">{profile.name}</h1>
+            <p className="hero-description">
+              I design applied AI solutions for enterprise environments. Over 13 years in
+              banking and retail integration have taught me how to take a solution from
+              service design and architecture review through release and operations.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">View case studies</a>
+              <a className="button button-outline" href={profile.resumePath} download>
+                <FileDown size={17} aria-hidden="true" /> Download resume
+              </a>
+            </div>
+            <div className="hero-meta">
+              <p><MapPin size={17} aria-hidden="true" /> {profile.location}. Open to remote roles in India.</p>
+              <a href="#certifications"><BadgeCheck size={17} aria-hidden="true" /> Claude Certified Architect, Professional</a>
+            </div>
           </div>
-          <p className="location"><MapPin size={16} aria-hidden="true" /> {profile.location} · Open to remote India roles</p>
+          <img className="hero-portrait" src={profile.portraitPath} alt={profile.name} width="1122" height="1402" fetchPriority="high" />
         </div>
-        <figure className="hero-portrait">
-          <img src={profile.portraitPath} alt={profile.name} width="1122" height="1402" fetchPriority="high" />
-          <figcaption>
-            <BadgeCheck size={22} aria-hidden="true" />
-            <span><strong>Claude Certified Architect</strong><small>Professional · 2026</small></span>
-          </figcaption>
-        </figure>
+        <dl className="impact-strip">
+          {highlights.map(({ value, label }) => (
+            <div key={label}>
+              <dt>{value}</dt>
+              <dd>{label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <dl className="impact-strip">
-        {highlights.map(({ value, label }) => (
-          <div key={label}>
-            <dt>{value}</dt>
-            <dd>{label}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

@@ -2,14 +2,19 @@ export function About() {
   return (
     <section id="about" className="about-band" aria-labelledby="about-title">
       <div className="container about-inner">
-        <p className="kicker">About me</p>
+        <h2 id="about-title">From enterprise integration to applied AI</h2>
         <div>
-          <h2 id="about-title">From enterprise integration to applied AI</h2>
           <p>
-            I started out connecting systems that businesses depend on, from payments clearing
-            to retail APIs. That work shapes how I approach AI. I start with what people need to
-            do, then design around the data they can access, the services they already use and
-            how the solution will be operated.
+            My background is in connecting systems that businesses depend on, from payments
+            clearing and enterprise messaging to retail APIs. At Capgemini I have brought
+            that experience into AI solution design, defining service boundaries and
+            demonstrating forecasting and product discovery prototypes to client stakeholders.
+          </p>
+          <p>
+            In my independent AI platform I am applying the same engineering discipline to
+            enterprise search and assistants. That means designing how source data stays
+            current, how user permissions carry into retrieval and how the system can trace
+            its answers back to sources.
           </p>
         </div>
       </div>

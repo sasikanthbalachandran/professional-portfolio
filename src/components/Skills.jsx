@@ -3,7 +3,7 @@ import { Section } from './Section';
 
 export function Skills() {
   return (
-    <Section id="skills" label="Technical expertise" title="Tools and architecture">
+    <Section id="skills" title="Technical skills">
       <div className="skills-grid">
         {skills.map(({ title, description, items }) => (
           <article className="skill-card" key={title}>

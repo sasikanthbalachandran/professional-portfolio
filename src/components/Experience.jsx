@@ -1,31 +1,36 @@
-import { ChevronDown } from 'lucide-react';
 import { earlierExperience, experience } from '../data/profile';
 import { Section } from './Section';
 
 export function Experience() {
   return (
-    <Section id="experience" label="Career" title="Enterprise delivery experience">
+    <Section id="experience" title="Professional experience">
       <ol className="experience-list">
-        {experience.map(({ company, role, location, period, summary, highlight }) => (
+        {experience.map(({ company, role, location, period, responsibilities }) => (
           <li key={company}>
-            <p className="experience-meta">{period}<span>{location}</span></p>
-            <div>
+            <div className="experience-meta">
               <h3>{company}</h3>
               <p className="experience-role">{role}</p>
-              <p>{summary}</p>
-              {highlight && <p>{highlight}</p>}
+              <p>{period}</p>
+              <p>{location}</p>
             </div>
+            <ul className="responsibilities">
+              {responsibilities.map((item) => <li key={item}>{item}</li>)}
+            </ul>
           </li>
         ))}
       </ol>
-      <details className="earlier-career project-details">
-        <summary>Earlier roles <ChevronDown size={17} aria-hidden="true" /></summary>
+      <div className="earlier-career">
+        <h3>Earlier roles</h3>
         <ul>
-          {earlierExperience.map(({ company, role, period }) => (
-            <li key={company}><span><strong>{company}</strong> · {role}</span><span>{period}</span></li>
+          {earlierExperience.map(({ company, role, period, summary }) => (
+            <li key={company}>
+              <div><h4>{company}</h4><p>{role}</p></div>
+              <p>{period}</p>
+              <p>{summary}</p>
+            </li>
           ))}
         </ul>
-      </details>
+      </div>
     </Section>
   );
 }

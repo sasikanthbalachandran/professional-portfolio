@@ -24,7 +24,7 @@ export default function App() {
       </main>
       <footer className="site-footer">
         <div className="container footer-inner">
-          <p>© {new Date().getFullYear()} {profile.name}</p>
+          <p>{profile.name}</p>
           <a href="#top">Back to top</a>
         </div>
       </footer>

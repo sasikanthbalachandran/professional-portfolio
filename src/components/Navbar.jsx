@@ -38,7 +38,7 @@ export function Navbar() {
             {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
           <a className="button button-outline nav-resume" href={profile.resumePath} download>
-            <FileDown size={16} aria-hidden="true" /> Résumé
+            <FileDown size={16} aria-hidden="true" /> Resume
           </a>
           <button className="icon-button menu-toggle" type="button" onClick={() => setOpen(!open)}
             aria-controls="navigation-links" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
