@@ -1,54 +1,70 @@
-import { motion } from 'framer-motion';
-import { projects, sectionCopy } from '../data/profile';
+import { Activity, ChartNoAxesCombined, ChevronDown, Database, Layers3, Search, ShieldCheck, Workflow } from 'lucide-react';
+import { platform, projects } from '../data/profile';
 import { Section } from './Section';
+
+const architectureIcons = { source: Database, ingestion: Workflow, access: ShieldCheck, query: Search };
+const projectIcons = { forecasting: ChartNoAxesCombined, recommendations: Layers3 };
 
 export function Projects() {
   return (
-    <Section
-      id="projects"
-      eyebrow={sectionCopy.projects.eyebrow}
-      title={sectionCopy.projects.title}
-      intro={sectionCopy.projects.intro}
-      className="bg-slate-100/80 dark:bg-slate-900/40"
-    >
-      <div className="grid gap-6 lg:grid-cols-2">
-        {projects.map(({ title, subtitle, period, icon: Icon, summary, impact, tags }, index) => (
-          <motion.article
-            key={title}
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.05 }}
-            className="flex min-h-full flex-col rounded-lg border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-soft dark:border-slate-800 dark:bg-slate-950 dark:hover:border-blue-400/60"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-200">
-                <Icon size={23} />
-              </span>
-              <span className="rounded-md bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                {period}
-              </span>
-            </div>
-            <h3 className="mt-5 font-display text-2xl font-bold text-slate-950 dark:text-white">{title}</h3>
-            <p className="mt-1 font-bold text-blue-700 dark:text-blue-300">{subtitle}</p>
-            <p className="mt-4 leading-8 text-slate-600 dark:text-slate-300">{summary}</p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              {impact.map((metric) => (
-                <div key={metric.label} className="rounded-lg bg-slate-50 p-4 dark:bg-slate-900">
-                  <p className="font-display text-2xl font-bold text-slate-950 dark:text-white">{metric.value}</p>
-                  <p className="mt-1 text-xs font-semibold leading-5 text-slate-500 dark:text-slate-400">{metric.label}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <span key={tag} className="rounded-md border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-slate-700 dark:text-slate-300">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </motion.article>
-        ))}
+    <Section id="projects" label="Selected work" title="Applied AI projects">
+      <article className="featured-project">
+        <div className="featured-grid">
+          <div className="featured-copy">
+            <p className="project-context">{platform.context}</p>
+            <h3>{platform.title}</h3>
+            <p>{platform.description}</p>
+            <details className="project-details">
+              <summary>Architecture and implementation <ChevronDown size={17} aria-hidden="true" /></summary>
+              <dl>
+                {platform.details.map(({ title, description }) => (
+                  <div key={title}>
+                    <dt>{title}</dt>
+                    <dd>{description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          </div>
+          <figure className="architecture">
+            <figcaption><Activity size={17} aria-hidden="true" /> Platform architecture</figcaption>
+            <ul>
+              {platform.architecture.map(({ title, detail, icon, inDesign }) => {
+                const Icon = architectureIcons[icon];
+                return (
+                  <li key={title} className={inDesign ? 'in-design' : ''}>
+                    <Icon size={20} aria-hidden="true" />
+                    <div>
+                      <strong>{title}</strong>
+                      {inDesign && <span className="design-label">In design</span>}
+                      <span className="architecture-detail">{detail}</span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </figure>
+        </div>
+      </article>
+      <div className="project-grid">
+        {projects.map(({ id, title, context, description, architecture, tags }) => {
+          const Icon = projectIcons[id];
+          return (
+            <article className="project-card" key={id} id={id}>
+              <span className="project-icon"><Icon size={22} aria-hidden="true" /></span>
+              <p className="project-context">{context}</p>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <ul className="tags" aria-label="Technologies">
+                {tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+              <details className="project-details">
+                <summary>Architecture decisions <ChevronDown size={17} aria-hidden="true" /></summary>
+                <p>{architecture}</p>
+              </details>
+            </article>
+          );
+        })}
       </div>
     </Section>
   );
