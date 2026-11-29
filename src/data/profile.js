@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Sasikanth Balachandran',
-  role: 'AI Solution Architect',
+  role: 'AI Solution Architect | Enterprise Integration',
   location: 'Coimbatore, India',
   email: 'sasikanthbalachandran@hotmail.com',
   linkedin: 'https://www.linkedin.com/in/sasikanthbalachandran',
