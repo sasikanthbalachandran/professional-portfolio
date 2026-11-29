@@ -6,7 +6,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/sasikanthbalachandran',
   github: 'https://github.com/sasikanthbalachandran',
   resumePath: `${import.meta.env.BASE_URL}Sasikanth_Balachandran_Resume.pdf`,
-  portraitPath: `${import.meta.env.BASE_URL}assets/profile-photo.jpg`,
+  portraitPath: `${import.meta.env.BASE_URL}assets/profile-portrait.jpg`,
 };
 
 export const navItems = [
