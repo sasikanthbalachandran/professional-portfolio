@@ -1,8 +1,11 @@
-export function Section({ id, title, children }) {
+export function Section({ id, title, eyebrow, children, className = '' }) {
   return (
-    <section className="section" id={id} aria-labelledby={`${id}-title`}>
+    <section className={`section ${className}`} id={id} aria-labelledby={`${id}-title`}>
       <div className="container">
-        <h2 className="section-heading" id={`${id}-title`}>{title}</h2>
+        <header className="section-heading">
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h2 id={`${id}-title`}>{title}</h2>
+        </header>
         {children}
       </div>
     </section>

@@ -1,19 +1,23 @@
-import { skills } from '../data/profile';
+import { Brain, Cloud, Database, Network, ShieldCheck, Users } from 'lucide-react';
+import { expertise } from '../data/expertise';
 import { Section } from './Section';
+
+const icons = { brain: Brain, cloud: Cloud, data: Database, network: Network, shield: ShieldCheck, lead: Users };
 
 export function Skills() {
   return (
-    <Section id="skills" title="Technical skills">
-      <div className="skills-grid">
-        {skills.map(({ title, description, items }) => (
-          <article className="skill-card" key={title}>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <ul className="tags" aria-label={title}>
-              {items.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </article>
-        ))}
+    <Section id="skills" title="Architecture & Engineering Expertise" className="skills-section">
+      <div className="expertise-grid">
+        {expertise.map(({ title, icon, items }) => {
+          const Icon = icons[icon];
+          return (
+            <article className="expertise-group" key={title}>
+              <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
+              <h3>{title}</h3>
+              <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+            </article>
+          );
+        })}
       </div>
     </Section>
   );

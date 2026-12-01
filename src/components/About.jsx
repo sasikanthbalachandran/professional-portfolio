@@ -1,21 +1,15 @@
 export function About() {
   return (
-    <section id="about" className="about-band" aria-labelledby="about-title">
-      <div className="container about-inner">
-        <h2 id="about-title">From enterprise integration to applied AI</h2>
+    <section id="about" className="section about-band" aria-labelledby="about-title">
+      <div className="container editorial-grid">
         <div>
-          <p>
-            My background is in connecting systems that businesses depend on, from payments
-            clearing and enterprise messaging to retail APIs. At Capgemini I have brought
-            that experience into AI solution design, defining service boundaries and
-            demonstrating forecasting and product discovery prototypes to client stakeholders.
-          </p>
-          <p>
-            In my independent AI platform I am applying the same engineering discipline to
-            enterprise search and assistants. That means designing how source data stays
-            current, how user permissions carry into retrieval and how the system can trace
-            its answers back to sources.
-          </p>
+          <p className="eyebrow">Professional overview</p>
+          <h2 id="about-title">Engineering enterprise solutions. Architecting intelligent systems.</h2>
+        </div>
+        <div className="prose">
+          <p>My work spans integration platform engineering, mission-critical application modernization and applied AI. I design solutions around business needs, with security, scalability, maintainability and operational reliability built into the architecture.</p>
+          <p>My recent work applies these principles to enterprise knowledge systems, retrieval-augmented generation, orchestration, predictive analytics and governed information access.</p>
+          <p className="editorial-emphasis">I approach AI as an enterprise engineering discipline. Reliable data, secure integration and clear system boundaries make model capabilities useful and measurable.</p>
         </div>
       </div>
     </section>

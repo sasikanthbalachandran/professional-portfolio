@@ -1,22 +1,36 @@
-# Sasikanth Balachandran | AI Solution Architect
+# Sasikanth Balachandran | Enterprise Integration & AI Solution Architect
 
-A React and Vite portfolio with selected AI projects, enterprise integration experience, credentials, and a downloadable résumé.
+A React and Vite portfolio featuring architecture case studies, professional experience, credentials and contact information.
 
 ## Local development
 
-```bash
+Use Node.js 22 to match the GitHub Pages workflow.
+
+```sh
 npm ci
 npm run dev
+npm run lint
+npm run build
+npm run preview -- --base /professional-portfolio/
 ```
 
-Run `npm run build` to generate the static site in `dist`. Use `npm run preview` to preview the production build locally.
+The build writes complete HTML documents, compiled assets, a sitemap and a robots file to `dist/`. Open the preview URL printed by Vite and use trailing slashes for detail pages.
 
-## Update portfolio content
+## Update content
 
-Edit `src/data/profile.js` to update project details, experience, credentials, and links. Replace `public/Sasikanth_Balachandran_Resume.pdf` to update the downloadable résumé.
+- Profile and contact links are in `src/data/profile.js`.
+- Case studies and architecture visuals are in `src/data/projects.js` and `src/data/diagrams.js`. Add a project and diagram with the same unique slug to generate its page.
+- Experience, expertise and credentials have dedicated files under `src/data/`.
+- Approved insights can be added to `src/data/insights.js`. The homepage section and article routes appear when it contains published entries.
+- Replace `public/Sasikanth_Balachandran_Resume.pdf` when a new public résumé is approved.
+- To regenerate portrait sizes and the social card, run `python scripts/prepare-images.py` with Pillow and Segoe UI installed.
+
+See [Portfolio implementation report](PORTFOLIO_IMPLEMENTATION.md) for the design system, validation and content review notes.
 
 ## GitHub Pages
 
-The `deploy.yml` workflow builds and deploys the site when changes reach `main`. In the repository’s Pages settings, select **GitHub Actions** as the source.
+Keep **GitHub Actions** selected as the source under **Settings → Pages**. The existing workflow packages `dist/` on pushes to `main` and when run manually. Preview the build and review the public content before merging the changes or running deployment.
 
-[Portfolio](https://sasikanthbalachandran.github.io/professional-portfolio/)
+If the published URL changes, update `siteUrl` in `src/routes.js` so canonical URLs, the sitemap and the social metadata use the new address.
+
+[Professional portfolio](https://sasikanthbalachandran.github.io/professional-portfolio/)

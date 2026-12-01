@@ -1,21 +1,21 @@
-import { FileDown, Github, Linkedin, Mail } from 'lucide-react';
+import { Download, Mail } from 'lucide-react';
 import { profile } from '../data/profile';
 
-export function ResumeContact() {
+export function ResumeContact({ root }) {
   return (
-    <section className="contact-section" id="contact" aria-labelledby="contact-title">
-      <div className="container contact-panel">
-        <div>
-          <h2 id="contact-title">Contact</h2>
-          <div className="contact-actions">
-            <a className="button button-primary" href={`mailto:${profile.email}`}><Mail size={18} aria-hidden="true" /> Email me</a>
-            <a className="button button-outline" href={profile.linkedin}><Linkedin size={17} aria-hidden="true" /> LinkedIn</a>
-            <a className="button button-outline" href={profile.github}><Github size={17} aria-hidden="true" /> GitHub</a>
+    <section className="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div className="container editorial-grid">
+        <h2 id="contact-title">Let’s connect.</h2>
+        <div className="prose">
+          <p>I welcome conversations about enterprise architecture, applied AI and technology modernization, including opportunities to build intelligent enterprise platforms.</p>
+          <div className="actions">
+            <a className="button button-primary" href={`mailto:${profile.email}`}><Mail size={17} aria-hidden="true" /> Email me</a>
+            <a className="button button-outline" id="resume" href={`${root}${profile.resumePath}`} download>
+              <Download size={17} aria-hidden="true" /> Download Résumé
+            </a>
           </div>
+          <div className="social-links"><a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a></div>
         </div>
-        <a className="button button-outline" id="resume" href={profile.resumePath} download>
-          <FileDown size={19} aria-hidden="true" /> Download resume PDF
-        </a>
       </div>
     </section>
   );

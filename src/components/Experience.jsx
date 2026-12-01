@@ -1,36 +1,30 @@
-import { earlierExperience, experience } from '../data/profile';
+import { earlierExperience, experience } from '../data/experience';
 import { Section } from './Section';
 
-export function Experience() {
+export function Timeline({ compact = false }) {
+  const career = [...experience, ...earlierExperience];
   return (
-    <Section id="experience" title="Professional experience">
-      <ol className="experience-list">
-        {experience.map(({ company, role, location, period, responsibilities }) => (
-          <li key={company}>
-            <div className="experience-meta">
-              <h3>{company}</h3>
-              <p className="experience-role">{role}</p>
-              <p>{period}</p>
-              <p>{location}</p>
-            </div>
-            <ul className="responsibilities">
-              {responsibilities.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </li>
-        ))}
-      </ol>
-      <div className="earlier-career">
-        <h3>Earlier roles</h3>
-        <ul>
-          {earlierExperience.map(({ company, role, period, summary }) => (
-            <li key={company}>
-              <div><h4>{company}</h4><p>{role}</p></div>
-              <p>{period}</p>
-              <p>{summary}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <ol className="timeline">
+      {(compact ? experience : career).map(({ company, role, location, period, responsibilities, summary }) => (
+        <li key={company}>
+          <div className="timeline-meta">
+            <p className="timeline-date">{period}{location && ` · ${location}`}</p>
+            <h3>{role}</h3><p className="timeline-company">{company}</p>
+          </div>
+          {compact || summary ? <p>{summary ?? responsibilities[0]}</p> : (
+            <ul>{responsibilities.map((item) => <li key={item}>{item}</li>)}</ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function Experience({ root }) {
+  return (
+    <Section id="experience" title="Professional Journey">
+      <Timeline compact />
+      <a className="button button-outline" href={`${root}experience/`}>View Full Experience</a>
     </Section>
   );
 }

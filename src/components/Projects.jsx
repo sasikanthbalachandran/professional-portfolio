@@ -1,51 +1,58 @@
-import { projects } from '../data/profile';
+import { flagship, selectedProjects } from '../data/projects';
+import { ArchitectureDiagram } from './ArchitectureDiagram';
 import { Section } from './Section';
 
-export function Projects() {
+export function projectHref(root, id) {
+  return `${root}work/${id}/`;
+}
+
+export function TechnologyLabels({ items }) {
+  return <ul className="tags" aria-label="Technologies">{items.map((item) => <li key={item}>{item}</li>)}</ul>;
+}
+
+function ProjectCard({ project, root }) {
+  const href = projectHref(root, project.id);
   return (
-    <Section id="projects" title="Project case studies">
-      <div className="case-layout">
-        <nav className="case-index" aria-label="Project case studies">
-          <p>On this page</p>
-          <ul>
-            {projects.map(({ id, title }) => (
-              <li key={id}><a href={`#${id}`}>{title}</a></li>
-            ))}
+    <article className="project-card" id={project.id}>
+      <ArchitectureDiagram projectId={project.id} instance="card" decorative />
+      <div className="project-copy">
+        <p className="eyebrow">{project.category}</p>
+        <h3><a href={href}>{project.title}</a></h3>
+        <p className="project-status">{project.status}</p>
+        <p>{project.summary} {project.contribution}</p>
+        <TechnologyLabels items={project.preview} />
+        <a href={href} className="text-link" aria-label={`Read case study on ${project.title}`}>Read Case Study</a>
+      </div>
+    </article>
+  );
+}
+
+export function Projects({ root }) {
+  const href = projectHref(root, flagship.id);
+  return (
+    <Section id="projects" title="Selected Work" className="work-section">
+      <article className="featured-project" id={flagship.id}>
+        <div className="featured-copy">
+          <p className="eyebrow">{flagship.category}</p>
+          <h3>{flagship.title}</h3>
+          <p className="feature-subtitle">{flagship.summary}</p>
+          <p className="project-status"><span aria-hidden="true" className="status-dot" />{flagship.status}</p>
+          <p>{flagship.contribution}</p>
+          <ul className="feature-capabilities">
+            <li>Event-driven ingestion and source reconciliation</li>
+            <li>Authorization-aware retrieval and hybrid search design</li>
+            <li>Modular connector and model boundaries</li>
           </ul>
-        </nav>
-        <div className="case-list">
-          {projects.map(({ id, title, context, period, status, description, architecture, details, tags }) => (
-            <article className="case-study" key={id} id={id} aria-labelledby={`${id}-title`}>
-              <header className="case-header">
-                <div className="case-meta">
-                  <span className="status">{status}</span>
-                  <span>{context}</span>
-                  <span>{period}</span>
-                </div>
-                <h3 id={`${id}-title`}>{title}</h3>
-                <p>{description}</p>
-              </header>
-              {architecture && (
-                <figure className="architecture">
-                  <figcaption>Platform components</figcaption>
-                  <ul>
-                    {architecture.map(({ title: component, detail }) => (
-                      <li key={component}><strong>{component}</strong><span>{detail}</span></li>
-                    ))}
-                  </ul>
-                </figure>
-              )}
-              <dl className="case-details">
-                {details.map(({ title: decision, description: detail }) => (
-                  <div key={decision}><dt>{decision}</dt><dd>{detail}</dd></div>
-                ))}
-              </dl>
-              <ul className="tags" aria-label="Technologies">
-                {tags.map((tag) => <li key={tag}>{tag}</li>)}
-              </ul>
-            </article>
-          ))}
+          <div className="actions">
+            <a href={href} className="button button-primary">Read Case Study</a>
+            <a href={`${href}#architecture`} className="text-link">Explore Architecture</a>
+          </div>
+          <p className="ownership">{flagship.ownership}</p>
         </div>
+        <ArchitectureDiagram projectId={flagship.id} instance="feature" expandable />
+      </article>
+      <div className="project-grid">
+        {selectedProjects.map((project) => <ProjectCard key={project.id} project={project} root={root} />)}
       </div>
     </Section>
   );
