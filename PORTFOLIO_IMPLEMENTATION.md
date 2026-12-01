@@ -42,7 +42,7 @@ Vite builds the CSS and interaction script. The pre-renderer uses React to gener
 
 Every generated page has its own title, description, canonical URL and social metadata. The homepage provides Schema.org ProfilePage and Person data. The build emits `sitemap.xml` and `robots.txt` under the repository path. Crawler directives for the GitHub Pages host itself are served from the host root.
 
-The site uses semantic landmarks, one primary heading per page, descriptive links, a skip link and accessible menu and dialog controls. Native system fonts avoid a network font request. The hero loads matching 480px or 800px versions of the original portrait and reserves image space. The local 1200 × 630 social image uses the same portrait and positioning.
+The site uses semantic landmarks, one primary heading per page, descriptive links, a skip link and accessible menu and dialog controls. Native system fonts avoid a network font request. The hero reserves space for a compact circular portrait on the left and loads a responsive version of the original photograph. The local 1200 × 630 social image uses the same portrait and professional title.
 
 ## Validation
 

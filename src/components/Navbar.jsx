@@ -19,7 +19,7 @@ export function Navbar({ root, page }) {
             <Moon className="moon" size={17} aria-hidden="true" /><Sun className="sun" size={17} aria-hidden="true" />
           </button>
           <a className="button button-outline nav-resume" href={`${root}${profile.resumePath}`} download>
-            <Download size={15} aria-hidden="true" /> Résumé
+            <Download size={15} aria-hidden="true" /> Resume
           </a>
           <button className="icon-button js-control menu-toggle" type="button" aria-controls="navigation-links"
             aria-expanded="false" aria-label="Open menu"><Menu size={21} aria-hidden="true" /></button>

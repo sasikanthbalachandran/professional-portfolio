@@ -7,6 +7,13 @@ export function Hero({ root }) {
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="container">
         <div className="hero-grid">
+          <figure className="portrait-frame">
+            <img className="hero-portrait" src={`${root}${profile.portraitPath}`}
+              srcSet={`${root}assets/portrait-480.jpg 480w, ${root}${profile.portraitPath} 800w`}
+              sizes="(max-width: 640px) 128px, clamp(160px, 18vw, 240px)"
+              alt={`Portrait of ${profile.name}`} width="800" height="1000" fetchPriority="high" />
+            <figcaption><MapPin size={15} aria-hidden="true" /> {profile.location}</figcaption>
+          </figure>
           <div className="hero-copy">
             <p className="eyebrow">Enterprise Architecture · Applied AI</p>
             <h1 id="hero-title">{profile.name}</h1>
@@ -15,7 +22,7 @@ export function Hero({ root }) {
             <div className="actions">
               <a className="button button-primary" href="#projects">Explore My Work</a>
               <a className="button button-outline" href={`${root}${profile.resumePath}`} download>
-                <Download size={16} aria-hidden="true" /> Download Résumé
+                <Download size={16} aria-hidden="true" /> Download Resume
               </a>
             </div>
             <div className="hero-meta">
@@ -23,13 +30,6 @@ export function Hero({ root }) {
               <div className="social-links"><a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a></div>
             </div>
           </div>
-          <figure className="portrait-frame">
-            <img className="hero-portrait" src={`${root}${profile.portraitPath}`}
-              srcSet={`${root}assets/portrait-480.jpg 480w, ${root}${profile.portraitPath} 800w`}
-              sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 900px) 34vw, 416px"
-              alt={`Portrait of ${profile.name}`} width="800" height="1000" fetchPriority="high" />
-            <figcaption><MapPin size={15} aria-hidden="true" /> {profile.location}</figcaption>
-          </figure>
         </div>
         <dl className="impact-strip">
           {highlights.map(({ value, label }) => (
