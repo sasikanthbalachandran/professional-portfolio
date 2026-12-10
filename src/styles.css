@@ -225,7 +225,7 @@
     grid-template: "portrait identity" auto "portrait intro" auto / clamp(9rem, 15vw, 12.5rem) minmax(0, 1fr);
     gap: .9rem clamp(1.5rem, 3.4vw, 3rem);
   }
-  .hero-portrait { grid-area: portrait; align-self: center; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 40%; border: 1px solid var(--line); border-radius: 16px; }
+  .hero-portrait { grid-area: portrait; align-self: center; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 36%; border: 1px solid var(--line); border-radius: 50%; }
   .hero-identity { grid-area: identity; align-self: end; }
   .hero-intro { grid-area: intro; }
   .hero h1 { font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 650; line-height: 1.05; letter-spacing: -.055em; text-wrap: pretty; }
@@ -418,7 +418,6 @@
     .hero h1 { font-size: clamp(1.45rem, 5.7vw, 2.5rem); }
     .hero-role { margin-top: .4rem; font-size: clamp(.825rem, 3vw, 1rem); }
     .hero-location { margin-top: .45rem; font-size: .8rem; }
-    .hero-portrait { aspect-ratio: 3 / 4; }
     .timeline > li, .decision-list > div { grid-template-columns: 1fr; }
   }
   @media (max-width: 480px) {
