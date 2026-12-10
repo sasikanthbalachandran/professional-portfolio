@@ -47,10 +47,10 @@ function DiagramGraphic({ projectId, instance }) {
 }
 
 export function ArchitectureDiagram({ projectId, instance, compact = false, expandable = false }) {
-  const { title, legend, description } = diagrams[projectId];
+  const { title, legend, description, illustrative } = diagrams[projectId];
   const previewId = compact ? `${projectId}-overview` : projectId;
   const dialogId = `${projectId}-${instance}-dialog`;
-  const caption = <span className="diagram-caption">Conceptual architecture</span>;
+  const caption = <span className="diagram-caption">{illustrative ? 'Illustrative design pattern' : 'Conceptual architecture'}</span>;
 
   return (
     <>

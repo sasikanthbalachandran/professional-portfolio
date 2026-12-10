@@ -26,7 +26,7 @@ function ProjectCard({ project, root, heading: Heading = 'h3' }) {
       <div className="project-copy">
         <p className="eyebrow">{project.category}</p>
         <Heading><a href={href}>{project.title}</a></Heading>
-        <p className="project-context">{project.status}{project.organization && ` · ${project.organization}`}</p>
+        <p className="project-context">{project.status}</p>
         <p>{project.summary}</p>
         <p className="project-contribution">{project.contribution}</p>
         <TechnologyLabels items={project.preview} />
@@ -39,7 +39,7 @@ function ProjectCard({ project, root, heading: Heading = 'h3' }) {
 }
 
 export function Projects({ root }) {
-  const featuredIds = ['forecasting', 'clearing-gateway', 'recommendations', 'release-engineering'];
+  const featuredIds = ['forecasting', 'integration-modernization', 'recommendations', 'release-engineering'];
   return (
     <Section
       id="projects"
@@ -52,7 +52,7 @@ export function Projects({ root }) {
           <h3>{flagship.title}</h3>
           <p className="project-status"><span aria-hidden="true" className="status-dot" />{flagship.status}</p>
           <p className="feature-subtitle">{flagship.summary}</p>
-          <p className="featured-capabilities">ServiceNow ingestion, scheduled reconciliation and authorization-aware retrieval design.</p>
+          <p className="featured-capabilities">Knowledge ingestion, scheduled reconciliation and authorization-aware retrieval design.</p>
           <a className="text-link case-link" href={projectHref(root, flagship.id)}>
             Explore the architecture <ArrowRight size={14} aria-hidden="true" />
           </a>

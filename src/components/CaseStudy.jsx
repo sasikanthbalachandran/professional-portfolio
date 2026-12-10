@@ -22,7 +22,7 @@ function CaseNav() {
 }
 
 export function CaseStudy({ project, root }) {
-  const { id, title, category, status, period, organization, summary, context, role, architecture,
+  const { id, title, category, status, period, summary, context, role, architecture,
     ownership, capabilities, decisions, technologies, outcome, future } = project;
 
   return (
@@ -33,7 +33,7 @@ export function CaseStudy({ project, root }) {
           <p className="eyebrow">{category}</p>
           <h1>{title}</h1>
           <p className="page-lead">{summary}</p>
-          <p className="case-meta"><strong>{status}</strong>{organization && <span>{organization}</span>}<span>{period}</span></p>
+          <p className="case-meta"><strong>{status}</strong>{period && <span>{period}</span>}</p>
           {ownership && <p className="ownership">{ownership}</p>}
         </div>
       </header>

@@ -14,8 +14,8 @@ export const profile = {
 
 export const highlights = [
   { value: '13+', label: 'Years in enterprise technology' },
-  { value: '50+', label: 'Apps covered by Standard Chartered’s shared releases' },
-  { value: '20+', label: 'Apps covered by Capgemini’s webMethods CI/CD design' },
+  { value: 'Integration', label: 'APIs, messaging and platform modernization' },
+  { value: 'Applied AI', label: 'Forecasting, recommendations and knowledge systems' },
 ];
 
 export const about = [

@@ -1,3 +1,16 @@
+function illustrativeFlow(title, description, labels) {
+  const positions = [[100, 35], [284, 35], [284, 99], [100, 99]];
+  return {
+    title,
+    description,
+    illustrative: true,
+    height: 134,
+    boundary: [11, 8, 362, 118],
+    nodes: positions.map(([x, y], index) => [x, y, [labels[index]], 'design']),
+    edges: [['M178 35H206', 'design'], ['M284 53V81', 'design'], ['M206 99H178', 'design']],
+  };
+}
+
 export const diagrams = {
   'enterprise-ai-overview': {
     title: 'Enterprise AI architecture at a glance',
@@ -36,69 +49,29 @@ export const diagrams = {
     note: ['Identity · Governance · Observability and audit', 'Evaluation · Modular tools and agent capabilities'],
     legend: true,
   },
-  forecasting: {
-    title: 'Forecasting prototype architecture',
-    description: 'Business users send requests through a natural-language interface and orchestration to analytical APIs. Sales and inventory services use historical data and predictive models to generate values. The language model explains structured forecast results.',
-    height: 253,
-    boundary: [12, 49, 360, 190],
-    nodes: [
-      [100, 25, ['Business users']], [284, 25, ['Business data']],
-      [100, 78, ['Natural-language', 'interface']], [284, 78, ['Predictive models']],
-      [100, 136, ['Query orchestration', 'and analytical APIs']], [284, 136, ['Sales and inventory', 'forecasting services']],
-      [192, 207, ['Structured results', 'and LLM explanation']],
-    ],
-    edges: [['M100 43V59'], ['M284 43V59'], ['M100 96V117'], ['M284 96V117'], ['M179 136H205'], ['M284 154V181H227V188'], ['M112 207H28V108H59V97', 'design']],
-  },
-  recommendations: {
-    title: 'Recommendation prototype architecture',
-    description: 'Customer-facing applications send requests through an integration interface. The recommendation service combines customer context and product information and returns ranked product results to the interface.',
-    height: 253,
-    boundary: [27, 105, 330, 135],
-    nodes: [
-      [192, 25, ['Customer-facing apps']],
-      [100, 78, ['Customer context']], [284, 78, ['Product information']],
-      [192, 135, ['Integration interface']],
-      [192, 206, ['Recommendation service']],
-    ],
-    edges: [['M192 43V116'], ['M100 96V177H155V187'], ['M284 96V177H229V187'], ['M178 153V187'], ['M207 188V153', 'design'], ['M267 134H348V25H272', 'design']],
-  },
-  'clearing-gateway': {
-    title: 'Integration modernization approach',
-    description: 'Existing integration workloads move through dependency and migration planning into staged deployment and an upgraded integration runtime. Verification and rollback planning support continuity throughout the migration.',
-    height: 253,
-    boundary: [12, 49, 360, 190],
-    nodes: [
-      [192, 25, ['Existing integration', 'workloads']],
-      [192, 78, ['Dependency review', 'and migration planning']],
-      [100, 136, ['Staged deployment']], [284, 136, ['Continuity and rollback', 'planning']],
-      [192, 207, ['Upgraded integration', 'runtime']],
-    ],
-    edges: [['M192 43V59'], ['M192 96V106H100V117'], ['M192 96V106H284V117'], ['M100 154V176H163V188'], ['M284 154V176H221V188', 'design']],
-  },
-  'integration-platform': {
-    title: 'Platform automation architecture',
-    description: 'Application packages, process artifacts and configuration enter a common pipeline and automated deployment. Environment provisioning also feeds the integration runtime, supporting repeatable environment builds.',
-    height: 253,
-    boundary: [12, 49, 360, 190],
-    nodes: [
-      [100, 25, ['Packages, BPM and', 'configuration']], [284, 25, ['Environment definitions']],
-      [100, 78, ['Shared CI/CD pipeline']], [284, 78, ['Platform provisioning']],
-      [100, 136, ['Automated deployment']], [284, 136, ['Installation and', 'configuration']],
-      [192, 207, ['Integration runtime']],
-    ],
-    edges: [['M100 43V59'], ['M284 43V59'], ['M100 96V117'], ['M284 96V117'], ['M100 154V176H163V188'], ['M284 154V176H221V188']],
-  },
-  'release-engineering': {
-    title: 'Conceptual release engineering workflow',
-    description: 'Source control triggers CI. Selected packages are built, validated and approved before controlled deployment. Verification gates promotion or rollback.',
-    height: 199,
-    boundary: [11, 8, 362, 183],
-    nodes: [
-      [100, 35, ['Source control'], 'design'], [284, 35, ['CI pipeline'], 'design'],
-      [284, 99, ['Select and build packages'], 'design'], [100, 99, ['Validation and approval'], 'design'],
-      [100, 163, ['Controlled deployment'], 'design'], [284, 163, ['Verification or rollback'], 'design'],
-    ],
-    edges: [['M178 35H206', 'design'], ['M284 53V81', 'design'], ['M206 99H178', 'design'],
-      ['M100 117V145', 'design'], ['M178 163H206', 'design']],
-  },
+  forecasting: illustrativeFlow(
+    'Illustrative forecasting pattern',
+    'A forecast uses input data to produce structured results for a summary.',
+    ['Planning data', 'Forecast generation', 'Structured estimates', 'User summary'],
+  ),
+  recommendations: illustrativeFlow(
+    'Illustrative recommendation pattern',
+    'A discovery request informs product matching and ranking before results are presented.',
+    ['Discovery request', 'Product matching', 'Ranked options', 'Product suggestions'],
+  ),
+  'integration-modernization': illustrativeFlow(
+    'Illustrative modernization pattern',
+    'Review integration dependencies, plan a change, stage the release and verify readiness.',
+    ['Dependency review', 'Change planning', 'Staged release', 'Verification'],
+  ),
+  'integration-platform': illustrativeFlow(
+    'Illustrative provisioning pattern',
+    'Use environment definitions to guide repeatable setup and verification.',
+    ['Definitions', 'Provisioning', 'Configuration', 'Readiness checks'],
+  ),
+  'release-engineering': illustrativeFlow(
+    'Illustrative release pattern',
+    'A proposed change moves through validation and controlled release to verification and recovery if needed.',
+    ['Proposed change', 'Validation and approval', 'Controlled release', 'Verify or recover'],
+  ),
 };

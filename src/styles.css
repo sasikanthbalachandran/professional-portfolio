@@ -456,6 +456,7 @@
     .expertise-grid { grid-template-columns: 1fr; }
     .impact-strip { gap: .35rem; }
     .impact-strip > div { padding: .55rem; }
+    .impact-strip dt { font-size: clamp(1rem, 4.2vw, 1.25rem); }
     .impact-strip dd { font-size: .75rem; overflow-wrap: anywhere; }
   }
   @media (prefers-reduced-motion: reduce) {
