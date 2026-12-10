@@ -1,84 +1,61 @@
 # Portfolio implementation report
 
-The redesigned portfolio positions Sasikanth Balachandran as an Enterprise Integration & AI Solution Architect. It retains the React and Vite stack, professional portrait, downloadable résumé, profile links and GitHub Pages deployment workflow.
+## Design and content
 
-## Pages and content
+The homepage now uses a 220 px sticky sidebar with Profile, Portfolio and Connect groups. The main column has a compact introduction, a circular portrait, three career metrics, a short biography, six architecture capability panels, featured projects, experience, technical skills, education and contact. The mobile drawer keeps the same destinations and restores focus when dismissed.
 
-| Page | Content |
+The light and dark themes use matte neutral surfaces and a forest-green accent. Headings and controls use a compact system sans-serif stack. Navigation and diagrams use the existing keyboard and reduced-motion support.
+
+| Route | Content |
 | --- | --- |
-| `/` | Professional introduction, career highlights, selected work, expertise, experience preview, credentials and contact |
-| `/work/enterprise-ai/` | Independent platform, with implemented ingestion and reconciliation, query architecture and evaluation plans |
-| `/work/forecasting/` | Capgemini client demo prototype with predictive models and conversational access |
-| `/work/recommendations/` | Capgemini client demo prototype for personalized fashion discovery |
-| `/work/clearing-gateway/` | Standard Chartered integration modernization and continuity planning |
-| `/work/integration-platform/` | Standard Chartered release standardization and environment automation |
-| `/experience/` | Seven roles with the employer names, designations and dates from the existing portfolio |
-| `/credentials/` | Featured Claude credential, other certifications and education |
+| `/` | Professional profile, architecture expertise, five featured projects and career sections |
+| `/work/` | Six case studies with five category filters |
+| `/work/enterprise-ai/` | Independent platform with implemented ingestion, query design under evaluation and planned extensions |
+| `/work/forecasting/` | Client demonstration prototype for sales and inventory forecasting |
+| `/work/recommendations/` | Client demonstration prototype for personalized product recommendations |
+| `/work/clearing-gateway/` | Banking integration modernization and continuity planning |
+| `/work/release-engineering/` | Capgemini enterprise integration and shared CI/CD design covering 20+ applications |
+| `/work/integration-platform/` | Existing Standard Chartered release standardization and environment automation case study |
+| `/experience/` | Seven roles in reverse chronological order |
+| `/credentials/` | Professional certifications and engineering education |
 
-Future articles share a route and content model. The homepage only lists them when approved entries are added.
-
-## Design system
-
-| Token or pattern | Implementation |
-| --- | --- |
-| Light surfaces | White and `#f5f5f7` with `#1d1d1f` text, `#6e6e73` muted text and `#e5e5e7` separators |
-| Dark surfaces | `#121212` and `#1c1c1e` with `#f5f5f7` text, `#a1a1a6` muted text and `#333336` separators |
-| Typography | System sans-serif, fluid heading sizes, 16px default body text and 14px supporting labels |
-| Layout | 1200px maximum width, 8px spacing unit, fluid gutters and section padding, two-column feature and work layouts |
-| Controls | Monochrome primary actions, outlined secondary actions, 44px navigation and dialog buttons, visible keyboard focus |
-| Surfaces and motion | 6px control radius, 12px panel radius, restrained borders and 150ms transitions with reduced-motion support |
-
-`src/styles.css` holds theme tokens and layout rules. Light and dark modes follow system preference until a visitor selects a theme. The browser stores that choice locally. The mobile menu closes on selection or Escape. Keyboard focus moves to the selected homepage section or returns to the menu button on Escape.
+The resume confirms the 50+ applications covered by standardized releases at Standard Chartered and the 20+ applications covered by a CI/CD design at Capgemini. The site keeps those measures distinct and describes 13+ years as overall enterprise technology experience. The full biography is available through an expandable About Me section. Architecture expertise describes design and delivery capabilities. Technical Skills groups the tools and methods supported by the resume and existing case studies.
 
 ## Architecture visuals
 
-The flagship SVG distinguishes the working knowledge ingestion path from the designed query path. The latter shows identity and access checks before retrieval and model integration. The other diagrams show the separation between predictive models and language generation, preference and catalog inputs to recommendation ranking, migration continuity planning, and shared release and provisioning workflows.
+- The homepage has a compact flagship preview with separate ingestion and query flows.
+- The flagship case study expands those flows into implemented ingestion, governed query design, and cross-cutting identity, governance, audit, evaluation and tool capabilities. Solid lines represent implemented ingestion. Dashed lines represent design.
+- The Capgemini release engineering diagram covers source control, CI, selective packaging, approval, deployment and verification or rollback.
+- The existing forecasting, recommendations, banking modernization and Standard Chartered platform diagrams remain available. Diagrams include accessible descriptions and a native expansion dialog with zoom, reset and focus return.
 
-The case-study figures have accessible descriptions and expand into a native dialog with zoom, reset and focus return. Homepage thumbnails link to the associated case-study content through the project heading and case-study action. The diagrams depict system boundaries and information flow at a conceptual level.
+## Implementation and validation
 
-## Static generation, accessibility and performance
-
-Vite builds the CSS and interaction script. The pre-renderer uses React to generate complete HTML for every public route. GitHub Pages can serve nested URLs directly, and page content, case study navigation and diagrams work without client JavaScript. React and the icon library stay out of the client bundle.
-
-Every generated page has its own title, description, canonical URL and social metadata. The homepage provides Schema.org ProfilePage and Person data. The build emits `sitemap.xml` and `robots.txt` under the repository path. Crawler directives for the GitHub Pages host itself are served from the host root.
-
-The site uses semantic landmarks, one primary heading per page, descriptive links, a skip link and accessible menu and dialog controls. Native system fonts avoid a network font request. The hero reserves space for a compact circular portrait on the left and loads a responsive version of the original photograph. The local 1200 × 630 social image uses the same portrait and professional title.
-
-## Validation
+The existing React and Vite build still generates full static HTML and relative assets for GitHub Pages. The site emits canonical URLs, social metadata, a sitemap, robots directives, and structured data for the profile and each case study. The dependency manifest and deployment workflow are unchanged.
 
 | Check | Result |
 | --- | --- |
-| `npm run lint` and `npm run build` | Passed. The build emitted eight pages. Browser assets measured 1.34 kB gzip for JavaScript and 4.37 kB gzip for CSS. |
-| Development server | Homepage, flagship case study, credentials and the client script returned successfully. |
-| Production browser checks | All eight routes passed at 360, 390, 768, 1024, 1440 and 1920px under the GitHub Pages base path. The 48 checks found zero horizontal overflow, broken images or browser console errors. |
-| Navigation and accessibility | Verified skip link, keyboard menu operation and focus, direct reloads, browser back, PDF download, theme persistence and dialog zoom and focus return. The homepage and flagship remained readable with JavaScript disabled. |
-| Generated output | Parsed eight HTML files and the sitemap. Verified canonical and social metadata, unique titles and IDs, ARIA references, 13 internal resource URLs and their linked fragments, and the original résumé bytes. |
-| Screenshots | Captured all eight routes at 1440px and 390px plus two dark-mode views. The local ZIP is `portfolio-review.local/portfolio-screenshots.zip`. |
+| Lint and build | `npm run lint` and `npm run build` passed. Vite prerendered 10 pages. |
+| Production preview | Tested with Vite using the `/professional-portfolio/` base path. |
+| Viewports | Chrome checked all 10 routes at 360, 390, 768, 1024, 1280, 1440, 1536 and 1920 px. No horizontal page overflow, broken images, duplicate IDs or browser console errors were detected. |
+| Navigation and interaction | Checked mobile menu dismissal and focus, section links, deep routes, all project filters, theme persistence, diagram expansion and zoom. |
+| Links | Verified 216 internal links and fragments, including the resume PDF. The existing public GitHub and LinkedIn URLs returned HTTP 200. |
+| Tests and Lighthouse | The repository has no separate test script. Browser checks covered the production build. Lighthouse was unavailable, so no scores are reported. |
+| Screenshots | Review captures cover the desktop overview, expertise, featured projects, project catalog, flagship diagram, experience, technical skills, mobile overview, mobile drawer and dark theme. |
 
-The repository has no configured unit-test or type-check command. Lighthouse scores were not measured. The existing LinkedIn and GitHub destinations matched the repository, but live reachability of those profiles and the published site could not be independently verified from this environment.
+## Content review before publication
 
-## Professional claims to confirm
+- The Anthropic issuer and August 2026 date come from the supplied brief. The resume confirms the credential title and year. No verification URL was supplied.
+- The query and evaluation work is described as design or active evaluation. Production deployment, measured model performance, commercial adoption and completed autonomous workflows are outside the verified public record.
+- The skills list omits requested technologies that were absent from the supplied resume and existing project evidence. Logos, unverified credential IDs and client identifiers were not added.
+- The existing public resume PDF is preserved byte for byte. It contains a phone number within the file. The site markup uses the existing professional email and social profiles.
 
-- Provide the Claude credential’s exact issuer display name, verification link and approved badge if you want those displayed. The title and 2026 date are present in the existing portfolio and résumé.
-- Review the flagship’s implementation and design classifications before publishing. The current evidence comes from the existing portfolio and résumé. The case study leaves OpenID Connect and the flagship’s application framework unspecified pending project-level confirmation.
-- Review public disclosure of work completed for employers, including the 50+ application release scope at Standard Chartered and 20+ application CI/CD design scope at Capgemini. The forecasting case study omits MAPE figures pending publicly disclosable evaluation evidence.
-- Provide an approved public demo, screenshots or technical articles when available. The site currently links to case studies and diagrams.
+## Changed files
 
-## File inventory
-
-| Change | Files |
+| Area | Files |
 | --- | --- |
-| Added page generation | `scripts/prerender.mjs`, `src/render.jsx`, `src/routes.js` |
-| Added case-study and diagram UI | `src/components/CaseStudy.jsx`, `src/components/ArchitectureDiagram.jsx` |
-| Added content modules | `src/data/projects.js`, `src/data/diagrams.js`, `src/data/experience.js`, `src/data/credentials.js`, `src/data/expertise.js`, `src/data/insights.js` |
-| Added images and regeneration helper | `public/assets/portrait-480.jpg`, `public/assets/portrait-800.jpg`, `public/assets/social-preview.jpg`, `scripts/prepare-images.py` |
-| Modified application and build | `index.html`, `vite.config.js`, `package.json`, `package-lock.json`, `src/App.jsx`, `src/main.jsx`, `src/styles.css`, `src/data/profile.js` |
-| Modified shared sections | `src/components/About.jsx`, `src/components/Certifications.jsx`, `src/components/Experience.jsx`, `src/components/Hero.jsx`, `src/components/Navbar.jsx`, `src/components/Projects.jsx`, `src/components/ResumeContact.jsx`, `src/components/Section.jsx`, `src/components/Skills.jsx` |
-| Removed unused configuration | `postcss.config.js`, `tailwind.config.js` |
-| Documentation | `README.md`, `PORTFOLIO_IMPLEMENTATION.md` |
+| Shell, routes, site metadata and interaction | `src/App.jsx`, `src/routes.js`, `src/render.jsx`, `src/main.jsx`, `src/styles.css` |
+| Profile, navigation and career | `src/components/Navbar.jsx`, `Hero.jsx`, `About.jsx`, `Expertise.jsx`, `Experience.jsx`, `Skills.jsx`, `Certifications.jsx`, `ResumeContact.jsx`, `Section.jsx` |
+| Projects and diagrams | `src/components/Projects.jsx`, `CaseStudy.jsx`, `ArchitectureDiagram.jsx` |
+| Content | `src/data/profile.js`, `expertise.js`, `skills.js`, `experience.js`, `credentials.js`, `projects.js`, `diagrams.js` |
 
-## Deployment
-
-Run `npm ci`, `npm run lint`, `npm run build` and `npm run preview -- --base /professional-portfolio/`. After approving the content, merge to `main` or run the existing Deploy to GitHub Pages workflow with the repository’s Pages source set to **GitHub Actions**. The workflow uploads `dist/`.
-
-Implementation and validation used local previews.
+The existing GitHub Pages workflow publishes the production build from `main`.

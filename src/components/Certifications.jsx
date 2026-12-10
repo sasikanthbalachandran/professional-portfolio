@@ -3,6 +3,7 @@ import { certifications, education, featuredCredential } from '../data/credentia
 import { Section } from './Section';
 
 export function CredentialList({ compact = false, root = './' }) {
+  const Heading = compact ? 'h3' : 'h2';
   return (
     <div className="credential-layout">
       <div className="credential-lead">
@@ -10,13 +11,13 @@ export function CredentialList({ compact = false, root = './' }) {
           <BadgeCheck size={32} strokeWidth={1.45} aria-hidden="true" />
           <div>
             <p className="eyebrow">Featured Credential</p>
-            <h3>{featuredCredential.title}</h3>
-            <p>{featuredCredential.year}</p>
+            <Heading>{featuredCredential.title}</Heading>
+            <p>{featuredCredential.issuer} · {featuredCredential.year}</p>
           </div>
         </div>
         {compact && (
           <div className="credential-education-summary">
-            <h3>Education</h3>
+            <Heading>Education</Heading>
             <p>{education.degree}</p>
             <p className="muted-meta">{education.school} · {education.period}</p>
           </div>
@@ -28,12 +29,12 @@ export function CredentialList({ compact = false, root = './' }) {
       <div className="credential-groups">
         {certifications.map(({ category, items }) => (
           <div key={category}>
-            <h3>{category}</h3>
+            <Heading>{category}</Heading>
             <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
         ))}
         {!compact && (
-          <div><h3>Education</h3><p>{education.degree}</p><p>{education.school}</p><p>{education.period}</p></div>
+          <div><Heading>Education</Heading><p>{education.degree}</p><p>{education.school}</p><p>{education.period}</p></div>
         )}
       </div>
     </div>
@@ -44,7 +45,7 @@ export function Certifications({ root }) {
   return (
     <Section
       id="certifications"
-      title="Credentials & Education"
+      title="Certifications & Education"
       className="credentials-section"
     >
       <CredentialList compact root={root} />

@@ -12,7 +12,7 @@ export const experience = [
     ],
   },
   {
-    role: 'Manager, Product Engineering',
+    role: 'Manager – Product Engineering',
     company: 'Standard Chartered Global Business Services',
     location: 'Chennai',
     period: 'Oct 2022 to Feb 2025',
@@ -35,8 +35,8 @@ export const experience = [
 ];
 
 export const earlierExperience = [
-  { company: 'Brightstar India Shared Services', role: 'Senior webMethods Developer', period: 'Aug 2020 to May 2021', summary: 'Delivered enterprise integration programs across APAC and EMEA using reusable webMethods Flow Services and adapters.' },
-  { company: 'Tech Mahindra', role: 'Senior Software Engineer', period: 'Aug 2018 to Aug 2020', summary: 'Built REST and SOAP integrations with webMethods and implemented messaging and file flows using JMS, MQ, SFTP and EDI.' },
-  { company: 'Larsen & Toubro Infotech', role: 'Senior Software Engineer', period: 'Sep 2017 to Aug 2018', summary: 'Designed multicountry payment confirmation integrations and configured messaging infrastructure for high availability.' },
-  { company: 'Tata Consultancy Services', role: 'IT Analyst', period: 'Feb 2013 to Sep 2017', summary: 'Developed B2B and enterprise application integrations with webMethods and handled production incident resolution.' },
+  { company: 'Brightstar India Shared Services', role: 'Senior webMethods Developer', location: 'Chennai', period: 'Aug 2020 to May 2021', summary: 'Delivered enterprise integration programs across APAC and EMEA using reusable webMethods Flow Services and adapters.' },
+  { company: 'Tech Mahindra', role: 'Senior Software Engineer', location: 'Chennai', period: 'Aug 2018 to Aug 2020', summary: 'Built REST and SOAP integrations with webMethods and implemented messaging and file flows using JMS, MQ, SFTP and EDI.' },
+  { company: 'Larsen & Toubro Infotech', role: 'Senior Software Engineer', location: 'Chennai', period: 'Sep 2017 to Aug 2018', summary: 'Designed multicountry payment confirmation integrations and configured messaging infrastructure for high availability.' },
+  { company: 'Tata Consultancy Services', role: 'IT Analyst', location: 'Chennai', period: 'Feb 2013 to Sep 2017', summary: 'Developed B2B and enterprise application integrations with webMethods and handled production incident resolution.' },
 ];

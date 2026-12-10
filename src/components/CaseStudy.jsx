@@ -29,7 +29,7 @@ export function CaseStudy({ project, root }) {
     <article className="case-study">
       <header className="page-header">
         <div className="container">
-          <a className="text-link back-link" href={`${root}#projects`}>← Back to selected work</a>
+          <a className="text-link back-link" href={`${root}work/`}>← All case studies</a>
           <p className="eyebrow">{category}</p>
           <h1>{title}</h1>
           <p className="page-lead">{summary}</p>

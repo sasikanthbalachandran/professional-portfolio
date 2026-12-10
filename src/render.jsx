@@ -18,7 +18,7 @@ function Metadata({ route, root }) {
     image: new URL(profile.portraitPath, siteUrl).href,
     sameAs: [profile.linkedin, profile.github],
   };
-  const structuredData = {
+  const profileData = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     '@id': siteUrl,
@@ -27,6 +27,16 @@ function Metadata({ route, root }) {
     description: route.description,
     mainEntity: person,
   };
+  const projectData = route.kind === 'project' ? {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: route.heading,
+    description: route.description,
+    url: canonical,
+    author: person,
+    about: route.project.category,
+  } : null;
+  const structuredData = isHome ? profileData : projectData;
 
   return (
     <>
@@ -48,7 +58,7 @@ function Metadata({ route, root }) {
       <meta name="twitter:description" content={route.description} />
       <meta name="twitter:image" content={image} />
       <meta name="twitter:image:alt" content={`${profile.name} · ${profile.role}`} />
-      {isHome && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }} />}
+      {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }} />}
     </>
   );
 }

@@ -1,10 +1,10 @@
-export const featuredCredential = { title: 'Claude Certified Architect – Professional', year: '2026' };
+export const featuredCredential = { title: 'Claude Certified Architect – Professional', issuer: 'Anthropic', year: 'August 2026' };
 
 export const certifications = [
   {
     category: 'AI and machine learning',
     items: [
-      'Google AI Professional Certificate',
+      'Google AI Professional Certificate (Google)',
       'Machine Learning Specialization (DeepLearning.AI and Stanford Online)',
       'Mathematics for Machine Learning and Data Science (DeepLearning.AI)',
     ],
@@ -12,8 +12,8 @@ export const certifications = [
   {
     category: 'Integration and messaging',
     items: [
-      'Boomi Integration Associate Architect',
-      'Confluent Accredited Professional',
+      'Boomi Integration Associate Architect (Boomi)',
+      'Confluent Accredited Professional (Confluent)',
       'Software AG Certified webMethods.io Integration Associate',
     ],
   },

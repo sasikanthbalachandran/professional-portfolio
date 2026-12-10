@@ -8,11 +8,17 @@ export const profile = {
   github: 'https://github.com/sasikanthbalachandran',
   resumePath: 'Sasikanth_Balachandran_Resume.pdf',
   portraitPath: 'assets/portrait-800.jpg',
-  description: 'Enterprise Integration and AI Solution Architect with 13+ years of enterprise technology experience across integration architecture, applied AI, enterprise knowledge systems, modernization and technical leadership.',
+  introduction: 'I design integrations, modernize business-critical platforms and build applied AI systems across banking, retail and ecommerce. Security and operational reliability guide my design decisions.',
+  description: 'Enterprise Integration and AI Solution Architect with 13+ years of experience in enterprise technology, platform modernization, distributed systems and applied AI.',
 };
 
 export const highlights = [
   { value: '13+', label: 'Years in enterprise technology' },
-  { value: '50+', label: 'Integration apps on standardized CI/CD at Standard Chartered' },
-  { value: '3 domains', label: 'Financial services, retail and ecommerce, and enterprise AI' },
+  { value: '50+', label: 'Apps covered by Standard Chartered’s shared releases' },
+  { value: '20+', label: 'Apps covered by Capgemini’s webMethods CI/CD design' },
+];
+
+export const about = [
+  'I began in enterprise integration, building APIs, messaging flows and business-critical integrations. My responsibilities grew from hands-on development into solution design, technical reviews and platform modernization across banking, payments, retail and ecommerce.',
+  'I still work hands-on. Recent work includes retail forecasting and recommendation prototypes and an independent enterprise AI platform. I focus on connecting AI to existing systems while making access controls, operational recovery and reliability part of the design.',
 ];

@@ -2,9 +2,10 @@ import { About } from './components/About';
 import { CaseStudy } from './components/CaseStudy';
 import { Certifications, CredentialList } from './components/Certifications';
 import { Experience, Timeline } from './components/Experience';
+import { Expertise } from './components/Expertise';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { Projects } from './components/Projects';
+import { ProjectCatalog, Projects } from './components/Projects';
 import { ResumeContact } from './components/ResumeContact';
 import { Skills } from './components/Skills';
 import { profile } from './data/profile';
@@ -14,8 +15,9 @@ function Home({ root }) {
   return (
     <>
       <Hero root={root} />
-      <Projects root={root} />
       <About />
+      <Expertise />
+      <Projects root={root} />
       {insights.length > 0 && (
         <section className="section" id="insights" aria-labelledby="insights-title">
           <div className="container prose">
@@ -58,6 +60,7 @@ export default function App({ route, root }) {
           <main id="main" tabIndex={-1}>
             {route.kind === 'home' && <Home root={root} />}
             {route.kind === 'project' && <CaseStudy project={route.project} root={root} />}
+            {route.kind === 'work' && <DetailPage route={route} root={root}><ProjectCatalog root={root} /></DetailPage>}
             {route.kind === 'experience' && <DetailPage route={route} root={root}><Timeline /></DetailPage>}
             {route.kind === 'credentials' && <DetailPage route={route} root={root}><CredentialList /></DetailPage>}
             {route.kind === 'insight' && (

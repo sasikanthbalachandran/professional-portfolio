@@ -1,18 +1,27 @@
-import { ArrowDownToLine, Briefcase, Compass, Mail, Menu, Moon, Sun, X, History } from 'lucide-react';
+import { ArrowDownToLine, Award, Briefcase, Compass, History, Layers3, Mail, Menu, Moon, Sun, Terminal, UserRound, X } from 'lucide-react';
 import { profile } from '../data/profile';
 
-const sections = [
-  { label: 'Overview', id: 'top', Icon: Compass },
-  { label: 'Selected Work', id: 'projects', Icon: Briefcase },
-  { label: 'Career', id: 'experience', Icon: History },
-  { label: 'Contact', id: 'contact', Icon: Mail },
+const groups = [
+  { title: 'Profile', items: [
+    { label: 'Overview', id: 'top', Icon: Compass },
+    { label: 'About Me', id: 'about', Icon: UserRound },
+    { label: 'Architecture Expertise', id: 'expertise', Icon: Layers3 },
+  ] },
+  { title: 'Portfolio', items: [
+    { label: 'Featured Projects', id: 'projects', Icon: Briefcase },
+    { label: 'Professional Experience', id: 'experience', Icon: History },
+    { label: 'Technical Skills', id: 'skills', Icon: Terminal },
+    { label: 'Certifications', id: 'certifications', Icon: Award },
+  ] },
+  { title: 'Connect', items: [{ label: 'Contact', id: 'contact', Icon: Mail }] },
 ];
 
 const pageToSection = {
   home: 'top',
   project: 'projects',
+  work: 'projects',
   experience: 'experience',
-  credentials: 'experience',
+  credentials: 'certifications',
   insight: 'projects',
 };
 
@@ -45,22 +54,33 @@ export function Navbar({ root, page }) {
         </div>
 
         <nav className="left-nav-links" aria-label="Portfolio">
-          {sections.map(({ label, id, Icon }) => (
-            <a key={id} data-section={id} href={`${isHome ? '' : root}#${id}`}
-              aria-current={id === activeSection ? 'location' : undefined}>
-              <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
-              {label}
-            </a>
+          {groups.map(({ title, items }) => (
+            <div className="nav-group" key={title}>
+              <p>{title}</p>
+              <ul>{items.map(({ label, id, Icon }) => (
+                <li key={id}>
+                  <a data-section={id} href={`${isHome ? '' : root}#${id}`}
+                    aria-current={id === activeSection ? 'location' : undefined}>
+                    <Icon size={16} strokeWidth={1.7} aria-hidden="true" />
+                    {label}
+                  </a>
+                </li>
+              ))}</ul>
+            </div>
           ))}
         </nav>
 
         <div className="left-nav-footer">
           <a className="button button-outline nav-resume" href={`${root}${profile.resumePath}`} download>
-            <ArrowDownToLine size={17} aria-hidden="true" /> Resume
+            <ArrowDownToLine size={16} aria-hidden="true" /> Download Resume
           </a>
-          <button className="icon-button js-control theme-toggle" type="button" aria-label="Switch to dark theme">
-            <Moon className="moon" size={17} aria-hidden="true" /><Sun className="sun" size={17} aria-hidden="true" />
-          </button>
+          <div className="nav-utilities">
+            <a href={profile.linkedin}>LinkedIn</a>
+            <a href={profile.github}>GitHub</a>
+            <button className="icon-button js-control theme-toggle" type="button" aria-label="Switch to dark theme">
+              <Moon className="moon" size={16} aria-hidden="true" /><Sun className="sun" size={16} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
       <div className="nav-backdrop" aria-hidden="true" />

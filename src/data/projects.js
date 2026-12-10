@@ -1,9 +1,10 @@
 export const projects = [
   {
     id: 'enterprise-ai',
+    domains: ['enterprise-ai'],
     title: 'Modular Enterprise AI Platform',
     category: 'Independent Architecture & Engineering Initiative',
-    status: 'Independent project · Active development',
+    status: 'Active development',
     period: '2026 to present',
     summary: 'A governed, modular architecture for secure enterprise knowledge access and intelligent workflows.',
     contribution: 'Designed separate ingestion, query and evaluation workloads with extension points for enterprise sources and models.',
@@ -12,9 +13,9 @@ export const projects = [
     role: 'I designed the platform and built the initial ServiceNow ingestion path, including incremental updates, scheduled reconciliation and event processing. I also designed the authorization-aware query path and extension points for connectors, identity, retrieval, models and tools.',
     architecture: 'The ingestion path receives source changes and maintains a searchable knowledge layer. The query design places identity and policy evaluation before retrieval, then uses authorized context to support cited answers. Each path can evolve independently through defined interfaces.',
     capabilities: [
-      { label: 'Implemented in the personal project', items: ['ServiceNow ingestion and incremental PostgreSQL updates', 'Event-driven processing, retry handling and job tracking', 'Scheduled source reconciliation', 'Authentication and source authorization for ingestion and operational APIs'] },
-      { label: 'Architecture design', items: ['Authorization-aware retrieval and enterprise governance', 'Hybrid semantic and keyword search with reranking', 'Query orchestration and cited responses', 'Extensible connectors and model-provider abstraction'] },
-      { label: 'Active development and evaluation', items: ['Pluggable tools and agent workflows', 'Response validation and systematic AI evaluation', 'Broader query observability and reliability checks'] },
+      { label: 'Implemented', items: ['ServiceNow ingestion with chunking, change detection and incremental updates in Neon PostgreSQL', 'Event delivery through AWS Lambda and SQS FIFO, with deduplication, retries, dead-letter handling and DynamoDB job tracking', 'Scheduled reconciliation with saved checkpoints', 'Zitadel authentication and source authorization for ingestion and operational APIs'] },
+      { label: 'Query design under evaluation', items: ['Authorization-aware retrieval and permission metadata', 'Hybrid semantic and keyword search with reranking', 'Query decomposition, context assembly and cited responses', 'Testing priorities include retrieval relevance, permission enforcement and answer quality'] },
+      { label: 'Planned architecture extensions', items: ['Pluggable tools and agent workflows', 'Response validation and systematic AI evaluation', 'Broader query observability, reliability checks and model-provider abstraction'] },
     ],
     decisions: [
       ['Modular architecture', 'Separate workloads and integration boundaries so individual capabilities can evolve independently.', 'More boundaries increase coordination and operational overhead.'],
@@ -26,8 +27,8 @@ export const projects = [
     technologies: [
       { label: 'Source integration and identity', items: ['ServiceNow', 'Zitadel', 'OAuth 2.0'] },
       { label: 'Cloud and event processing', items: ['AWS Lambda', 'Amazon SQS', 'Amazon DynamoDB', 'AWS CloudFormation'] },
-      { label: 'Enterprise data', items: ['PostgreSQL'] },
-      { label: 'Query design', items: ['Large language models', 'Retrieval-augmented generation', 'Hybrid search', 'Vector retrieval'] },
+      { label: 'Enterprise data', items: ['Neon PostgreSQL'] },
+      { label: 'Query design', items: ['Large language models', 'Retrieval-augmented generation', 'Hybrid search', 'pgvector'] },
     ],
     preview: ['ServiceNow', 'AWS event processing', 'PostgreSQL'],
     outcome: 'The current build supports incremental ServiceNow ingestion and scheduled reconciliation, with event handling and job tracking. The case study documents the query architecture alongside the working ingestion path.',
@@ -35,6 +36,7 @@ export const projects = [
   },
   {
     id: 'forecasting',
+    domains: ['applied-ai'],
     title: 'AI-Enabled Sales & Inventory Forecasting',
     category: 'Applied AI · Predictive Analytics',
     status: 'Client demo prototype',
@@ -58,6 +60,7 @@ export const projects = [
   },
   {
     id: 'recommendations',
+    domains: ['applied-ai'],
     title: 'AI-Enabled Personalized Product Recommendations',
     category: 'Applied AI · Retail',
     status: 'Client demo prototype',
@@ -80,7 +83,8 @@ export const projects = [
   },
   {
     id: 'clearing-gateway',
-    title: 'Global Clearing Gateway Modernization',
+    domains: ['integration'],
+    title: 'Banking Integration Platform Modernization',
     category: 'Enterprise Architecture · Financial Services',
     status: 'Enterprise delivery',
     organization: 'Standard Chartered',
@@ -91,17 +95,49 @@ export const projects = [
     role: 'I led modernization across Integration Server and Universal Messaging and developed deployment and rollback plans. The data-centre migration plans covered availability, failover and recovery.',
     architecture: 'The conceptual flow shows how existing integration workloads move through compatibility review, deployment planning and verification into the upgraded runtime. Release and rollback plans support continuity throughout the transition.',
     capabilities: [
-      { label: 'Delivery scope', items: ['Enterprise integration platform modernization', 'Runtime and messaging migration', 'Data-centre migration planning', 'Dependency and technical delivery coordination', 'Availability, failover and rollback planning'] },
+      { label: 'Delivery scope', items: ['Enterprise integration platform modernization', 'Runtime and messaging migration', 'Data-centre migration planning', 'Dependency and technical delivery coordination', 'Availability, failover and rollback planning', 'Related shared releases across 50+ applications and automated middleware environment builds'] },
     ],
     decisions: [
       ['Plan operational continuity into the migration', 'Coordinate platform upgrades with dependency reviews, release checks and rollback provisions.', 'Compatibility checks and release coordination add preparation time and help manage migration risk.'],
     ],
-    technologies: [{ label: 'Integration platform', items: ['webMethods 9.8 and 10.15', 'Integration Server', 'Universal Messaging'] }],
+    technologies: [
+      { label: 'Integration platform', items: ['webMethods 9.8 and 10.15', 'Integration Server', 'Universal Messaging'] },
+      { label: 'Related release and environment work', items: ['Azure DevOps', 'Ansible', 'Linux'] },
+    ],
     preview: ['webMethods', 'Integration Server', 'Universal Messaging'],
     outcome: 'The modernization work moved the integration platform to webMethods 10.15. The related platform engineering effort standardized application releases and environment builds.',
   },
   {
+    id: 'release-engineering',
+    domains: ['integration', 'platform'],
+    title: 'Enterprise Integration & Release Engineering',
+    category: 'Platform Engineering · Retail',
+    status: 'Architecture design',
+    organization: 'Capgemini',
+    period: '2025 to present',
+    summary: 'Integration design and a shared release workflow for a retail and ecommerce environment.',
+    contribution: 'Designed a common CI/CD workflow covering 20+ webMethods applications.',
+    context: 'Retail integrations needed repeatable releases across applications with different package and managed file transfer dependencies. The design brought release controls into a shared workflow while allowing teams to select the packages required for each change.',
+    role: 'I led integration solution design and reviews, defined API and service flows and advised delivery teams. I designed a shared Jenkins and GitHub workflow with selective packaging, approvals and rollback controls.',
+    architecture: 'A conceptual release flow starts in source control, selects and builds deployable packages, then validates and approves a controlled release. Verification determines whether the release can proceed or needs rollback.',
+    capabilities: [
+      { label: 'Integration delivery', items: ['API and enterprise service bus design', 'Reusable synchronous and asynchronous integration patterns', 'Managed file transfer and production troubleshooting'] },
+      { label: 'CI/CD design', items: ['Common workflow designed for 20+ webMethods applications', 'Selective package build and deployment', 'Validation, approval and rollback controls'] },
+    ],
+    decisions: [
+      ['Select packages for each release', 'Build and deploy only the Integration Server and Managed File Transfer artifacts included in the approved change.', 'Selective deployment depends on explicit dependency checks to avoid incomplete releases.'],
+      ['Keep approval and verification explicit', 'Make validation, approval and post-deployment checks part of the release flow, with a defined rollback path.', 'Review gates add coordination while helping teams manage change risk.'],
+    ],
+    technologies: [
+      { label: 'Integration', items: ['webMethods Integration Server', 'Managed File Transfer', 'REST', 'SOAP', 'Enterprise messaging'] },
+      { label: 'Release engineering', items: ['Jenkins', 'GitHub'] },
+    ],
+    preview: ['webMethods', 'Jenkins', 'GitHub', 'Managed File Transfer'],
+    outcome: 'The deliverable was a common CI/CD design for 20+ applications, including a controlled release and rollback approach.',
+  },
+  {
     id: 'integration-platform',
+    domains: ['integration', 'platform'],
     title: 'Enterprise Integration Platform Engineering & Automation',
     category: 'Enterprise Integration · Platform Engineering',
     status: 'Enterprise delivery',
@@ -124,4 +160,4 @@ export const projects = [
   },
 ];
 
-export const [flagship, ...selectedProjects] = projects;
+export const [flagship] = projects;

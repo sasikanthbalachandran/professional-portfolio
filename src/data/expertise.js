@@ -1,8 +1,32 @@
 export const expertise = [
-  { title: 'Enterprise AI Architecture', icon: 'brain', items: ['Enterprise knowledge systems', 'Retrieval-augmented generation', 'LLM integration and orchestration', 'AI governance and response evaluation'] },
-  { title: 'Enterprise Integration Architecture', icon: 'network', items: ['API-led and event-driven integration', 'Enterprise service bus and asynchronous messaging', 'B2B, file-based and application integration'] },
-  { title: 'Security & Governance', icon: 'shield', items: ['Identity and access management', 'OAuth 2.0', 'Authorization-aware data access', 'Secure integration and data protection principles'] },
-  { title: 'Cloud & Platform Engineering', icon: 'cloud', items: ['AWS event processing and infrastructure as code', 'Microservices and distributed systems', 'CI/CD and infrastructure automation', 'Operational resilience and observability'] },
-  { title: 'Data & Applied AI Engineering', icon: 'data', items: ['Python, FastAPI and PostgreSQL', 'Hybrid and vector retrieval', 'Predictive analytics and machine learning integration', 'Structured data processing'] },
-  { title: 'Technical Leadership', icon: 'lead', items: ['Solution design and architecture reviews', 'Technical delivery leadership', 'Modernization and engineering standardization', 'Stakeholder collaboration'] },
+  {
+    title: 'Enterprise AI & Generative AI', icon: 'brain',
+    summary: 'Design enterprise knowledge applications and prototype AI interfaces for business workflows.',
+    capabilities: 'Governed RAG, hybrid retrieval, context assembly, cited answers and evaluation design.',
+  },
+  {
+    title: 'Enterprise Integration & APIs', icon: 'network',
+    summary: 'Connect distributed applications and external partners through reusable service and integration patterns.',
+    capabilities: 'APIs, messaging, orchestration, event-driven flows, B2B, EDI and managed file transfer.',
+  },
+  {
+    title: 'Solution & Product Architecture', icon: 'design',
+    summary: 'Translate requirements and operational constraints into service boundaries and delivery plans.',
+    capabilities: 'Technology evaluation, non-functional requirements, design reviews and architectural trade-offs.',
+  },
+  {
+    title: 'Security, Identity & Governance', icon: 'shield',
+    summary: 'Build identity controls into integration flows and design source-aware access for enterprise retrieval.',
+    capabilities: 'OAuth 2.0, source authorization, access policies, PII classification and auditability.',
+  },
+  {
+    title: 'Cloud & Distributed Systems', icon: 'cloud',
+    summary: 'Design recoverable cloud workloads with clear responsibilities and resilient communication.',
+    capabilities: 'Event processing, duplicate handling, asynchronous workers, reconciliation and infrastructure as code.',
+  },
+  {
+    title: 'Platform Engineering & Reliability', icon: 'delivery',
+    summary: 'Improve how enterprise environments are provisioned, upgraded and operated.',
+    capabilities: 'CI/CD architecture, release governance, rollback, observability, failover and disaster recovery planning.',
+  },
 ];

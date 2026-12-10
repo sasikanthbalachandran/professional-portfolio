@@ -129,8 +129,10 @@ if (filterButtons.length && projectItems.length) {
         btn.setAttribute('aria-pressed', String(active));
       });
       projectItems.forEach((item) => {
-        item.hidden = domain !== 'all' && item.dataset.domain !== domain;
+        item.hidden = domain !== 'all' && !item.dataset.domain.split(' ').includes(domain);
       });
+      const count = projectItems.filter((item) => !item.hidden).length;
+      document.querySelector('[data-project-count]').textContent = `${count} ${count === 1 ? 'project' : 'projects'} shown`;
     });
   });
 }

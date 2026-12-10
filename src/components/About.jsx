@@ -1,35 +1,16 @@
-const pillars = [
-  {
-    title: 'Integration & Modernization',
-    detail: 'API-led and event-driven architectures, legacy platform upgrades, and standardized CI/CD release pipelines.',
-  },
-  {
-    title: 'Applied AI & Knowledge Systems',
-    detail: 'Retrieval-augmented generation, hybrid search, predictive analytics integration, and modular LLM orchestration.',
-  },
-  {
-    title: 'Governance & Reliability',
-    detail: 'Authorization-aware data access, explicit system boundaries, observability, and repeatable operational recovery.',
-  },
-];
+import { about } from '../data/profile';
+import { Section } from './Section';
 
 export function About() {
   return (
-    <section id="about" className="section about-band" aria-labelledby="about-title">
-      <div className="container">
-        <header className="section-heading">
-          <h2 id="about-title">What I work on</h2>
-          <p className="section-subtitle">I connect systems and data, with a focus on secure access, maintainable services, and reliable operations.</p>
-        </header>
-        <div className="pillar-grid" aria-label="Core engineering focus">
-          {pillars.map(({ title, detail }) => (
-            <div className="pillar-card" key={title}>
-              <h3>{title}</h3>
-              <p>{detail}</p>
-            </div>
-          ))}
+    <Section id="about" title="About Me" className="about-band">
+      <p className="about-summary">My career spans hands-on integration engineering, solution design and technical leadership in banking and retail.</p>
+      <details className="about-details">
+        <summary>More about my background</summary>
+        <div className="about-copy">
+          {about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
-      </div>
-    </section>
+      </details>
+    </Section>
   );
 }

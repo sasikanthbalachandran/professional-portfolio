@@ -36,9 +36,9 @@ function DiagramGraphic({ projectId, instance }) {
       ))}
       {diagram.note && (
         <g className="diagram-governance">
-          <rect x="11" y="292" width="362" height="35" rx="5" />
+          <rect x="11" y={diagram.height - 38} width="362" height="35" rx="5" />
           <text x="192" y="305" textAnchor="middle">
-            {diagram.note.map((line, index) => <tspan key={line} x="192" y={305 + index * 13}>{line}</tspan>)}
+            {diagram.note.map((line, index) => <tspan key={line} x="192" y={diagram.height - 25 + index * 13}>{line}</tspan>)}
           </text>
         </g>
       )}
@@ -46,8 +46,9 @@ function DiagramGraphic({ projectId, instance }) {
   );
 }
 
-export function ArchitectureDiagram({ projectId, instance, expandable = false }) {
+export function ArchitectureDiagram({ projectId, instance, compact = false, expandable = false }) {
   const { title, legend, description } = diagrams[projectId];
+  const previewId = compact ? `${projectId}-overview` : projectId;
   const dialogId = `${projectId}-${instance}-dialog`;
   const caption = <span className="diagram-caption">Conceptual architecture</span>;
 
@@ -59,8 +60,8 @@ export function ArchitectureDiagram({ projectId, instance, expandable = false })
           {expandable && <button className="icon-button js-control" type="button" data-open-diagram={dialogId}
             aria-label={`Expand ${title.toLowerCase()}`} title="Expand diagram"><Maximize2 size={17} aria-hidden="true" /></button>}
         </figcaption>
-        <DiagramGraphic projectId={projectId} instance={instance} />
-        {legend && <p className="diagram-legend"><span>Ingestion path</span><span>Query design</span></p>}
+        <DiagramGraphic projectId={previewId} instance={instance} />
+        {legend && <p className="diagram-legend"><span>Implemented ingestion</span><span>Query design</span></p>}
       </figure>
       {expandable && (
         <dialog className="diagram-dialog" id={dialogId} aria-labelledby={`${dialogId}-label`}>
