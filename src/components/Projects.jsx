@@ -18,7 +18,6 @@ function ProjectCard({ project, root }) {
   const contextLabel = `${project.organization ?? 'Independent'} · ${project.period}`;
   return (
     <article className="project-card" id={project.id} data-project-item data-domain={domain}>
-      <ArchitectureDiagram projectId={project.id} instance="card" decorative />
       <div className="project-copy">
         <div className="project-header-meta">
           <p className="eyebrow">{project.category}</p>
@@ -28,7 +27,6 @@ function ProjectCard({ project, root }) {
         <p className="project-status">{project.status}</p>
         <p className="project-summary">{project.summary}</p>
         <p className="project-contribution"><strong>Contribution:</strong> {project.contribution}</p>
-        <TechnologyLabels items={project.preview} />
         <a href={href} className="text-link" aria-label={`Read case study on ${project.title}`}>Read Case Study →</a>
       </div>
     </article>
@@ -59,11 +57,6 @@ export function Projects({ root }) {
           <p className="feature-subtitle">{flagship.summary}</p>
           <p className="project-status"><span aria-hidden="true" className="status-dot" />{flagship.status}</p>
           <p><strong>Contribution:</strong> {flagship.contribution}</p>
-          <ul className="feature-capabilities">
-            <li>Event-driven ingestion and source reconciliation</li>
-            <li>Authorization-aware retrieval and hybrid search design</li>
-            <li>Modular connector and model boundaries</li>
-          </ul>
           <div className="actions">
             <a href={href} className="button button-primary">Read Case Study</a>
           </div>

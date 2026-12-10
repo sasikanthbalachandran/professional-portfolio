@@ -46,14 +46,10 @@ function DiagramGraphic({ projectId, instance }) {
   );
 }
 
-export function ArchitectureDiagram({ projectId, instance, expandable = false, decorative = false }) {
+export function ArchitectureDiagram({ projectId, instance, expandable = false }) {
   const { title, legend, description } = diagrams[projectId];
   const dialogId = `${projectId}-${instance}-dialog`;
   const caption = <span className="diagram-caption">Conceptual architecture</span>;
-
-  if (decorative) {
-    return <div className="diagram-thumbnail diagram-frame" aria-hidden="true"><DiagramGraphic projectId={projectId} instance={instance} /></div>;
-  }
 
   return (
     <>
