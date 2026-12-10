@@ -22,7 +22,7 @@ function ProjectCard({ project, root }) {
       <div className="project-copy">
         <div className="project-header-meta">
           <p className="eyebrow">{project.category}</p>
-          <span className="project-context-pill">{contextLabel}</span>
+          <span className="project-context">{contextLabel}</span>
         </div>
         <h3>{project.title}</h3>
         <p className="project-status">{project.status}</p>
@@ -53,7 +53,7 @@ export function Projects({ root }) {
         <div className="featured-copy">
           <div className="project-header-meta">
             <p className="eyebrow">{flagship.category}</p>
-            <span className="project-context-pill">Independent · {flagship.period}</span>
+            <span className="project-context">Independent · {flagship.period}</span>
           </div>
           <h3>{flagship.title}</h3>
           <p className="feature-subtitle">{flagship.summary}</p>

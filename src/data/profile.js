@@ -12,7 +12,7 @@ export const profile = {
 };
 
 export const highlights = [
-  { value: '13+', label: 'Years of enterprise technology, integration & applied AI experience' },
-  { value: '50+', label: 'Integration applications standardized on CI/CD at Standard Chartered' },
-  { value: '3 Domains', label: 'Financial services, retail & ecommerce, and enterprise AI' },
+  { value: '13+', label: 'Years in enterprise technology' },
+  { value: '50+', label: 'Integration apps on standardized CI/CD at Standard Chartered' },
+  { value: '3 domains', label: 'Financial services, retail and ecommerce, and enterprise AI' },
 ];

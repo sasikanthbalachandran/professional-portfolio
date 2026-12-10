@@ -56,7 +56,7 @@ export function Navbar({ root, page }) {
 
         <div className="left-nav-footer">
           <a className="button button-outline nav-resume" href={`${root}${profile.resumePath}`} download>
-            <ArrowDownToLine size={17} aria-hidden="true" /> Résumé
+            <ArrowDownToLine size={17} aria-hidden="true" /> Resume
           </a>
           <button className="icon-button js-control theme-toggle" type="button" aria-label="Switch to dark theme">
             <Moon className="moon" size={17} aria-hidden="true" /><Sun className="sun" size={17} aria-hidden="true" />

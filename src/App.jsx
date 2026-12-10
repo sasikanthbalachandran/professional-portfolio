@@ -14,8 +14,8 @@ function Home({ root }) {
   return (
     <>
       <Hero root={root} />
-      <About />
       <Projects root={root} />
+      <About />
       {insights.length > 0 && (
         <section className="section" id="insights" aria-labelledby="insights-title">
           <div className="container prose">

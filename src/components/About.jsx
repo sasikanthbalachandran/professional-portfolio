@@ -17,14 +17,10 @@ export function About() {
   return (
     <section id="about" className="section about-band" aria-labelledby="about-title">
       <div className="container">
-        <div className="editorial-grid">
-          <div>
-            <h2 id="about-title">What I work on</h2>
-          </div>
-          <div className="prose">
-            <p>I connect systems and data, with a focus on secure access, maintainable services, and reliable operations.</p>
-          </div>
-        </div>
+        <header className="section-heading">
+          <h2 id="about-title">What I work on</h2>
+          <p className="section-subtitle">I connect systems and data, with a focus on secure access, maintainable services, and reliable operations.</p>
+        </header>
         <div className="pillar-grid" aria-label="Core engineering focus">
           {pillars.map(({ title, detail }) => (
             <div className="pillar-card" key={title}>
