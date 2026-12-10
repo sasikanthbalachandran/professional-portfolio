@@ -12,12 +12,10 @@ const sections = [
 
 function CaseNav() {
   return (
-    <details className="case-index">
-      <summary>On this page</summary>
-      <nav aria-label="Case study sections">
-        <ul>{sections.map(([id, title]) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}</ul>
-      </nav>
-    </details>
+    <nav className="case-index content-panel" aria-label="Case study sections">
+      <p>On this page</p>
+      <ul role="list">{sections.map(([id, title]) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}</ul>
+    </nav>
   );
 }
 
@@ -27,30 +25,43 @@ export function CaseStudy({ project, root }) {
 
   return (
     <article className="case-study">
-      <header className="page-header">
-        <div className="container">
-          <a className="text-link back-link" href={`${root}work/`}>← All case studies</a>
-          <p className="eyebrow">{category}</p>
-          <h1>{title}</h1>
-          <p className="page-lead">{summary}</p>
-          <p className="case-meta"><strong>{status}</strong>{period && <span>{period}</span>}</p>
-          {ownership && <p className="ownership">{ownership}</p>}
+      <header className="container case-header">
+        <a className="text-link back-link" href={`${root}work/`}>← All case studies</a>
+        <div className={`case-heading content-panel${ownership ? ' has-ownership' : ''}`}>
+          <div>
+            <p className="eyebrow">{category}</p>
+            <h1>{title}</h1>
+            <p className="page-lead">{summary}</p>
+            <p className="case-meta"><strong>{status}</strong>{period && <span>{period}</span>}</p>
+          </div>
+          {ownership && (
+            <div className="case-ownership">
+              <p className="eyebrow">Project ownership</p>
+              <p>{ownership}</p>
+            </div>
+          )}
         </div>
       </header>
       <div className="container case-layout">
         <CaseNav />
         <div className="case-content">
-          <section id="context" className="prose">
-            <h2>Business context</h2><p>{context}</p>
-            <h3>My role and contribution</h3><p>{role}</p>
+          <section id="context" className="case-context">
+            <div className="prose content-panel">
+              <h2>Business context</h2><p>{context}</p>
+            </div>
+            <div className="prose content-panel">
+              <h2>My role and contribution</h2><p>{role}</p>
+            </div>
           </section>
           <section id="architecture" className="prose">
             <h2>Architecture overview</h2><p>{architecture}</p>
-            <ArchitectureDiagram projectId={id} instance="case" expandable />
-            <div className="capability-groups">
-              {capabilities.map(({ label, items }) => (
-                <div key={label}><h3>{label}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></div>
-              ))}
+            <div className="case-architecture-grid">
+              <div><ArchitectureDiagram projectId={id} instance="case" expandable /></div>
+              <div className="capability-groups">
+                {capabilities.map(({ label, items }) => (
+                  <div key={label}><h3>{label}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                ))}
+              </div>
             </div>
           </section>
           <section id="decisions" className="prose">

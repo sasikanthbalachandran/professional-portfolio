@@ -1,41 +1,37 @@
-import { BadgeCheck } from 'lucide-react';
+import { ArrowRight, BadgeCheck } from 'lucide-react';
 import { certifications, education, featuredCredential } from '../data/credentials';
 import { Section } from './Section';
 
-export function CredentialList({ compact = false, root = './' }) {
+export function CredentialList({ compact = false }) {
   const Heading = compact ? 'h3' : 'h2';
   return (
     <div className="credential-layout">
-      <div className="credential-lead">
-        <div className="credential-highlight">
-          <BadgeCheck size={32} strokeWidth={1.45} aria-hidden="true" />
-          <div>
-            <p className="eyebrow">Featured Credential</p>
-            <Heading>{featuredCredential.title}</Heading>
-            <p>{featuredCredential.issuer} · {featuredCredential.year}</p>
-          </div>
+      <div className="credential-highlight content-panel">
+        <span className="credential-icon" aria-hidden="true"><BadgeCheck size={22} strokeWidth={1.6} /></span>
+        <div>
+          <p className="eyebrow">Featured Credential</p>
+          <Heading>{featuredCredential.title}</Heading>
+          <p className="credential-meta">{featuredCredential.issuer} · {featuredCredential.year}</p>
         </div>
-        {compact && (
-          <div className="credential-education-summary">
-            <Heading>Education</Heading>
-            <p>{education.degree}</p>
-            <p className="muted-meta">{education.school} · {education.period}</p>
-          </div>
-        )}
-        {compact && (
-          <a className="button button-outline" href={`${root}credentials/`}>View Credentials & Education</a>
-        )}
       </div>
       <div className="credential-groups">
         {certifications.map(({ category, items }) => (
-          <div key={category}>
+          <div className="credential-group content-panel" key={category}>
             <Heading>{category}</Heading>
-            <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+            <ul role="list">{items.map(({ title, issuer }) => (
+              <li key={title}>
+                <p>{title}</p>
+                <p className="credential-meta">{issuer}</p>
+              </li>
+            ))}</ul>
           </div>
         ))}
-        {!compact && (
-          <div><Heading>Education</Heading><p>{education.degree}</p><p>{education.school}</p><p>{education.period}</p></div>
-        )}
+        <div className="credential-group content-panel">
+          <Heading>Education</Heading>
+          <p>{education.degree}</p>
+          <p className="credential-meta">{education.school}</p>
+          <p className="credential-meta">{education.period}</p>
+        </div>
       </div>
     </div>
   );
@@ -47,8 +43,9 @@ export function Certifications({ root }) {
       id="certifications"
       title="Certifications & Education"
       className="credentials-section"
+      action={<a className="text-link case-link" href={`${root}credentials/`}>View credentials <ArrowRight size={14} aria-hidden="true" /></a>}
     >
-      <CredentialList compact root={root} />
+      <CredentialList compact />
     </Section>
   );
 }

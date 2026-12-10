@@ -4,17 +4,17 @@ export const certifications = [
   {
     category: 'AI and machine learning',
     items: [
-      'Google AI Professional Certificate (Google)',
-      'Machine Learning Specialization (DeepLearning.AI and Stanford Online)',
-      'Mathematics for Machine Learning and Data Science (DeepLearning.AI)',
+      { title: 'Google AI Professional Certificate', issuer: 'Google' },
+      { title: 'Machine Learning Specialization', issuer: 'DeepLearning.AI and Stanford Online' },
+      { title: 'Mathematics for Machine Learning and Data Science', issuer: 'DeepLearning.AI' },
     ],
   },
   {
     category: 'Integration and messaging',
     items: [
-      'Boomi Integration Associate Architect (Boomi)',
-      'Confluent Accredited Professional (Confluent)',
-      'Software AG Certified webMethods.io Integration Associate',
+      { title: 'Boomi Integration Associate Architect', issuer: 'Boomi' },
+      { title: 'Confluent Accredited Professional', issuer: 'Confluent' },
+      { title: 'Software AG Certified webMethods.io Integration Associate', issuer: 'Software AG' },
     ],
   },
 ];

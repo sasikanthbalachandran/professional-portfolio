@@ -5,12 +5,13 @@ export function Timeline({ compact = false }) {
   const career = [...experience, ...earlierExperience];
   const Heading = compact ? 'h3' : 'h2';
   return (
-    <ol className="timeline">
+    <ol className="timeline content-panel" role="list">
       {(compact ? experience : career).map(({ company, role, location, period, responsibilities, summary }) => (
         <li key={company}>
           <div className="timeline-meta">
-            <p className="timeline-date">{period}{location && ` · ${location}`}</p>
-            <Heading>{role}</Heading><p className="timeline-company">{company}</p>
+            <Heading>{role}</Heading>
+            <p className="timeline-company">{company}</p>
+            <p className="timeline-date"><span>{period}</span>{location && <span>{location}</span>}</p>
           </div>
           {summary ? <p>{summary}</p> : (
             <ul>{(compact ? responsibilities.slice(0, 2) : responsibilities).map((item) => <li key={item}>{item}</li>)}</ul>
