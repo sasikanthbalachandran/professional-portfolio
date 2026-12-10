@@ -12,10 +12,12 @@ const sections = [
 
 function CaseNav() {
   return (
-    <nav className="case-index" aria-label="Case study sections">
-      <p>On this page</p>
-      <ul>{sections.map(([id, title]) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}</ul>
-    </nav>
+    <details className="case-index">
+      <summary>On this page</summary>
+      <nav aria-label="Case study sections">
+        <ul>{sections.map(([id, title]) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}</ul>
+      </nav>
+    </details>
   );
 }
 
@@ -27,7 +29,7 @@ export function CaseStudy({ project, root }) {
     <article className="case-study">
       <header className="page-header">
         <div className="container">
-          <a className="text-link back-link" href={`${root}#projects`}>All Selected Work</a>
+          <a className="text-link back-link" href={`${root}#projects`}>← Back to selected work</a>
           <p className="eyebrow">{category}</p>
           <h1>{title}</h1>
           <p className="page-lead">{summary}</p>

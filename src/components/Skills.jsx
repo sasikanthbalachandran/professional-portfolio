@@ -6,13 +6,19 @@ const icons = { brain: Brain, cloud: Cloud, data: Database, network: Network, sh
 
 export function Skills() {
   return (
-    <Section id="skills" title="Architecture & Engineering Expertise" className="skills-section">
+    <Section
+      id="skills"
+      title="Architecture & Engineering Expertise"
+      className="skills-section"
+    >
       <div className="expertise-grid">
         {expertise.map(({ title, icon, items }) => {
           const Icon = icons[icon];
           return (
             <article className="expertise-group" key={title}>
-              <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
+              <div className="expertise-icon">
+                <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
+              </div>
               <h3>{title}</h3>
               <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
             </article>

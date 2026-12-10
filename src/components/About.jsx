@@ -1,15 +1,37 @@
+const pillars = [
+  {
+    title: 'Integration & Modernization',
+    detail: 'API-led and event-driven architectures, legacy platform upgrades, and standardized CI/CD release pipelines.',
+  },
+  {
+    title: 'Applied AI & Knowledge Systems',
+    detail: 'Retrieval-augmented generation, hybrid search, predictive analytics integration, and modular LLM orchestration.',
+  },
+  {
+    title: 'Governance & Reliability',
+    detail: 'Authorization-aware data access, explicit system boundaries, observability, and repeatable operational recovery.',
+  },
+];
+
 export function About() {
   return (
     <section id="about" className="section about-band" aria-labelledby="about-title">
-      <div className="container editorial-grid">
-        <div>
-          <p className="eyebrow">Professional overview</p>
-          <h2 id="about-title">Engineering enterprise solutions. Architecting intelligent systems.</h2>
+      <div className="container">
+        <div className="editorial-grid">
+          <div>
+            <h2 id="about-title">What I work on</h2>
+          </div>
+          <div className="prose">
+            <p>I connect systems and data, with a focus on secure access, maintainable services, and reliable operations.</p>
+          </div>
         </div>
-        <div className="prose">
-          <p>My work spans integration platform engineering, mission-critical application modernization and applied AI. I design solutions around business needs, with security, scalability, maintainability and operational reliability built into the architecture.</p>
-          <p>My recent work applies these principles to enterprise knowledge systems, retrieval-augmented generation, orchestration, predictive analytics and governed information access.</p>
-          <p className="editorial-emphasis">I approach AI as an enterprise engineering discipline. Reliable data, secure integration and clear system boundaries make model capabilities useful and measurable.</p>
+        <div className="pillar-grid" aria-label="Core engineering focus">
+          {pillars.map(({ title, detail }) => (
+            <div className="pillar-card" key={title}>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

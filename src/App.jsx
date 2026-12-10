@@ -16,9 +16,6 @@ function Home({ root }) {
       <Hero root={root} />
       <About />
       <Projects root={root} />
-      <Skills />
-      <Experience root={root} />
-      <Certifications root={root} />
       {insights.length > 0 && (
         <section className="section" id="insights" aria-labelledby="insights-title">
           <div className="container prose">
@@ -29,6 +26,9 @@ function Home({ root }) {
           </div>
         </section>
       )}
+      <Experience root={root} />
+      <Skills />
+      <Certifications root={root} />
       <ResumeContact root={root} />
     </>
   );
@@ -39,7 +39,7 @@ function DetailPage({ route, root, children }) {
     <article>
       <header className="page-header">
         <div className="container">
-          <a className="text-link back-link" href={`${root}#${route.anchor}`}>Portfolio Overview</a>
+          <a className="text-link back-link" href={`${root}#${route.anchor}`}>← {route.backLabel}</a>
           <h1>{route.heading}</h1><p className="page-lead">{route.description}</p>
         </div>
       </header>
@@ -52,30 +52,31 @@ export default function App({ route, root }) {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Navbar root={root} page={route.kind} />
-      <main id="main" tabIndex={-1}>
-        {route.kind === 'home' && <Home root={root} />}
-        {route.kind === 'project' && <CaseStudy project={route.project} root={root} />}
-        {route.kind === 'experience' && <DetailPage route={route} root={root}><Timeline /></DetailPage>}
-        {route.kind === 'credentials' && <DetailPage route={route} root={root}><CredentialList /></DetailPage>}
-        {route.kind === 'insight' && (
-          <DetailPage route={route} root={root}>
-            <p className="eyebrow"><time dateTime={route.insight.published}>{route.insight.published}</time></p>
-            <div className="prose">{route.insight.sections.map(({ heading, paragraphs }) => (
-              <section key={heading}><h2>{heading}</h2>{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>
-            ))}</div>
-          </DetailPage>
-        )}
-      </main>
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <div><p><strong>{profile.name}</strong></p><p>{profile.role}</p></div>
-          <div><div className="social-links">
-            <a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a>
-            <a href={`${route.kind === 'home' ? '' : root}#contact`}>Contact</a>
-          </div><p>© {new Date().getUTCFullYear()} {profile.name}</p></div>
+      <div className="app-shell">
+        <Navbar root={root} page={route.kind} />
+        <div className="app-content">
+          <main id="main" tabIndex={-1}>
+            {route.kind === 'home' && <Home root={root} />}
+            {route.kind === 'project' && <CaseStudy project={route.project} root={root} />}
+            {route.kind === 'experience' && <DetailPage route={route} root={root}><Timeline /></DetailPage>}
+            {route.kind === 'credentials' && <DetailPage route={route} root={root}><CredentialList /></DetailPage>}
+            {route.kind === 'insight' && (
+              <DetailPage route={route} root={root}>
+                <p className="eyebrow"><time dateTime={route.insight.published}>{route.insight.published}</time></p>
+                <div className="prose">{route.insight.sections.map(({ heading, paragraphs }) => (
+                  <section key={heading}><h2>{heading}</h2>{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>
+                ))}</div>
+              </DetailPage>
+            )}
+          </main>
+          <footer className="site-footer">
+            <div className="container footer-inner">
+              <div><p><strong>{profile.name}</strong></p><p>{profile.role}</p></div>
+              <div><p>© {new Date().getUTCFullYear()} {profile.name}</p></div>
+            </div>
+          </footer>
         </div>
-      </footer>
+      </div>
     </>
   );
 }
